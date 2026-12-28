@@ -297,7 +297,7 @@ export default async function handler(req: ServerlessRequest, res: ServerlessRes
       ok: false,
       configured: false,
       error:
-        'Direct email sending is not connected yet. Add RESEND_API_KEY in Vercel Environment Variables, or send your inquiry via email below.',
+        'Direct email sending is not connected yet. Please send your inquiry via email below.',
     });
     return;
   }
