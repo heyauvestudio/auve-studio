@@ -193,10 +193,11 @@ export const ContactPage: React.FC<{
       };
 
       if (!response.ok || !data.ok) {
-        setError(
-          data.error ||
-            `Could not send your inquiry right now (response ${response.status}). You can send it directly via email below.`
-        );
+        const fallbackMessage =
+          response.status === 404
+            ? 'The contact form server is not active on this preview link (404). Open the live Development preview or publish the app, or send your inquiry directly via email below.'
+            : `Could not send your inquiry right now (response ${response.status}). You can send it directly via email below.`;
+        setError(data.error || fallbackMessage);
         setShowMailtoFallback(true);
         return;
       }

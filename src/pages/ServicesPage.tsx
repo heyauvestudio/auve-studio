@@ -232,7 +232,7 @@ export const ServicesPage: React.FC<{
                 </p>
                 <div className="pt-2 flex justify-center md:justify-start">
                   <a
-                    href={`/api/service-guide/download/${row.type}`}
+                    href={`/guides/${row.filename}`}
                     download={row.filename}
                     className="inline-flex items-center gap-2 px-7 py-2.5 text-[13px] font-semibold text-white bg-[#d81159] hover:bg-[#b80d4b] rounded-full transition-colors whitespace-nowrap"
                   >
