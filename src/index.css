@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --color-accent: #d81159;
+  --color-accent-hover: #b80d4b;
+  --color-accent-soft: #fce7ef;
+  --color-ink: #111111;
+  --color-ink-soft: #1f1f22;
+  --color-muted: #5b5b62;
+  --color-surface: #f2f2f3;
+  --color-surface-strong: #e4e4e7;
+  --font-sans: "Montserrat", system-ui, -apple-system, sans-serif;
+  --font-serif: "Libre Baskerville", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #ffffff;
+    color: #111111;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: #ffffff;
+    color: #111111;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+  }
+
+  ::selection {
+    background-color: #d81159;
+    color: #ffffff;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth infinite marquee ticker */
+@keyframes auve-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-auve-marquee {
+  display: flex;
+  width: max-content;
+  animation: auve-marquee 28s linear infinite;
+  will-change: transform;
+}
+
+.animate-auve-testimonials {
+  display: flex;
+  width: max-content;
+  animation: auve-marquee 38s linear infinite;
+  will-change: transform;
+}
+
+/* Subtle float animation for hero visual elements */
+@keyframes auve-float-slow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(var(--float-rot, 0deg));
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(var(--float-rot, 0deg));
+  }
+}
+
+.animate-auve-float {
+  animation: auve-float-slow 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-auve-float-delayed {
+  animation: auve-float-slow 7.5s ease-in-out 1.2s infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-auve-marquee,
+  .animate-auve-testimonials,
+  .animate-auve-float,
+  .animate-auve-float-delayed {
+    animation: none;
+  }
+}
+
+/* Focus ring accessibility */
+:focus-visible {
+  outline: 2px solid #d81159;
+  outline-offset: 2px;
+}
