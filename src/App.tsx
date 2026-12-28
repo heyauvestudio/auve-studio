@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
+import { Analytics } from '@vercel/analytics/react';
 import { CASE_STUDIES } from './data/studioData';
 import type { RoutePage } from './types';
 import { BackBar, Footer, Header, PageTransitionLoader, ScrollProgressBar } from './components/SharedUI';
@@ -29,6 +30,16 @@ const PAGE_LABELS: Record<RoutePage, string> = {
   shop: 'Shop',
   contact: 'Get in Touch',
 };
+
+// Pages switch via in-app state while the URL stays "/", so each view is
+// reported to Vercel Analytics under a virtual path instead.
+function getAnalyticsRoute(page: RoutePage, projectId: string): { route: string; path: string } {
+  if (page === 'home') return { route: '/', path: '/' };
+  if (page === 'case-study') {
+    return { route: '/case-study/[id]', path: `/case-study/${encodeURIComponent(projectId)}` };
+  }
+  return { route: `/${page}`, path: `/${page}` };
+}
 
 function getFallbackEntry(currentPage: RoutePage): HistoryEntry {
   if (currentPage === 'case-study') {
@@ -207,6 +218,8 @@ export default function App() {
   const activeProject =
     CASE_STUDIES.find((p) => p.id === selectedProjectId) || CASE_STUDIES[0];
 
+  const analyticsRoute = getAnalyticsRoute(page, activeProject.id);
+
   const previousEntry: HistoryEntry | null =
     historyStack.length > 0
       ? historyStack[historyStack.length - 1]
@@ -323,6 +336,7 @@ export default function App() {
         />
 
         <PageTransitionLoader loading={isTransitioning} label={loaderLabel} />
+        <Analytics {...analyticsRoute} />
       </div>
     </MotionConfig>
   );
