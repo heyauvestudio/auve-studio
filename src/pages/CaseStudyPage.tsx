@@ -142,7 +142,7 @@ export const CaseStudyPage: React.FC<{
             <h3 className="font-serif italic text-[24px] font-medium text-center text-[#111111] mb-8">
               Typography
             </h3>
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start text-center md:text-left">
               <div className="md:col-span-5">
                 <p className="text-[18px] font-medium text-[#111111]">
                   Font Name: <span className="font-semibold">{project.primaryFont.name}</span>
@@ -199,7 +199,7 @@ export const CaseStudyPage: React.FC<{
                       <ProjectVisual theme={project.visualTheme} variant="app" appIndex={idx % 2} />
                     )}
                   </div>
-                  <div className="bg-white px-5 py-4 border-t border-black/[0.05]">
+                  <div className="bg-white px-5 py-4 border-t border-black/[0.05] text-center md:text-left">
                     <h4 className="text-[15px] font-semibold text-[#111111]">{app.title}</h4>
                     <p className="text-[13px] text-[#555] mt-0.5">{app.subtitle}</p>
                   </div>

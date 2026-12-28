@@ -637,22 +637,31 @@ export const BLOG_POSTS: BlogPost[] = [
 
 export const TESTIMONIALS: Testimonial[] = [
   {
+    id: 't1',
+    quote:
+      'Rabia is hardworking, result-oriented, and sincere. Her creativity and attention to detail brought value to every project she touched during her internship with us. Wishing her continued success in all her endeavors.',
+    author: 'INAMIGOS FOUNDATION',
+    role: '',
+    company: 'INAMIGOS FOUNDATION',
+    project: '',
+  },
+  {
     id: 't2',
     quote:
-      'Working with AUVÉ transformed how customers perceive our packaging and Instagram presence. Within two months of relaunching, wholesale inquiries doubled.',
-    author: 'Meera Kapoor',
-    role: 'Founder',
-    company: "Amber's Studio",
-    project: 'Identity + Packaging',
+      'Rabia consistently delivered high-quality, creative designs that exceeded expectations. Her ability to understand and bring brand visions to life and attention to detail, made her an invaluable part of our projects.',
+    author: 'REHANSA INDIA',
+    role: '',
+    company: 'REHANSA INDIA',
+    project: '',
   },
   {
     id: 't3',
     quote:
-      'Most designers hand over pretty screens that collapse in development. AUVÉ gave us clean Figma systems, thoughtful UX flows, and an effortless handoff.',
-    author: 'Daniel Fernandes',
-    role: 'Co-Founder',
-    company: 'b-noir Digital',
-    project: 'UI/UX Design',
+      'Rabia crafted intuitive user interfaces for our web and mobile applications while providing creative graphic design solutions. Her attention to detail and design sensibility elevated our projects and exceeded expectations.',
+    author: 'ORALENS HEALTHCARE, SHERIDAN',
+    role: '',
+    company: 'ORALENS HEALTHCARE, SHERIDAN',
+    project: '',
   },
 ];
 

@@ -84,7 +84,7 @@ export const ShopPage: React.FC<{
 
       {/* What's Taking Shape */}
       <section className="max-w-[1160px] mx-auto px-5 md:px-10 py-10 md:py-16 pb-20 md:pb-28">
-        <Reveal className="max-w-xl mb-12 space-y-3">
+        <Reveal className="max-w-xl mx-auto md:mx-0 mb-12 space-y-3 text-center md:text-left">
           <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#d81159]">
             Taking Shape Now
           </p>
@@ -96,7 +96,7 @@ export const ShopPage: React.FC<{
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {upcomingCategories.map((item, i) => (
             <Reveal key={item.num} delay={i * 0.06}>
-              <div className="h-full rounded-2xl border border-black/10 bg-[#FAF8F5] p-7 flex flex-col justify-between space-y-6">
+              <div className="h-full rounded-2xl border border-black/10 bg-[#FAF8F5] p-7 flex flex-col justify-between items-center md:items-start text-center md:text-left space-y-6">
                 <span className="font-serif text-[26px] font-bold text-[#d81159] tabular-nums leading-none">
                   {item.num}
                 </span>

@@ -70,7 +70,7 @@ export const AboutPage: React.FC<{
         {/* 01 — Introduction */}
         <Reveal>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-            <div className="lg:col-span-6 space-y-5">
+            <div className="lg:col-span-6 space-y-5 text-center lg:text-left">
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#d81159] tabular-nums">
                 01 — Introduction
               </p>
@@ -120,7 +120,7 @@ export const AboutPage: React.FC<{
         {/* 02 — Approach */}
         <Reveal>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-            <div className="lg:col-span-6 lg:order-2 space-y-5">
+            <div className="lg:col-span-6 lg:order-2 space-y-5 text-center lg:text-left">
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#d81159] tabular-nums">
                 02 — Approach
               </p>
@@ -166,14 +166,14 @@ export const AboutPage: React.FC<{
                   ].map((item) => (
                     <div
                       key={item.label}
-                      className="rounded-xl border border-white/15 bg-white/[0.03] p-4"
+                      className="rounded-xl border border-white/15 bg-white/[0.03] p-4 text-center lg:text-left"
                     >
                       <div className="text-[13px] font-semibold text-white">{item.label}</div>
                       <div className="text-[12px] text-white/60 mt-1">{item.note}</div>
                     </div>
                   ))}
                 </div>
-                <div className="text-[11px] uppercase tracking-[0.2em] text-white/50">
+                <div className="text-[11px] uppercase tracking-[0.2em] text-white/50 text-center lg:text-left">
                   Natural · Considered · Distinctly Yours
                 </div>
               </div>
@@ -183,7 +183,7 @@ export const AboutPage: React.FC<{
 
         {/* 03 — What takes shape at AUVE */}
         <Reveal>
-          <div className="max-w-2xl mb-12 space-y-4">
+          <div className="max-w-2xl mx-auto md:mx-0 mb-12 space-y-4 text-center md:text-left">
             <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#d81159] tabular-nums">
               03 — What takes shape at AUVE
             </p>
@@ -198,7 +198,7 @@ export const AboutPage: React.FC<{
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {creativeDirections.map((item, i) => (
               <Reveal key={item.num} delay={i * 0.08}>
-                <div className="group h-full rounded-2xl border border-black/10 bg-white p-8 md:p-10 flex flex-col justify-between transition-all duration-300 hover:bg-[#d81159] hover:border-[#d81159] hover:-translate-y-1 hover:shadow-[0_20px_44px_-16px_rgba(216,17,89,0.38)]">
+                <div className="group h-full rounded-2xl border border-black/10 bg-white p-8 md:p-10 flex flex-col justify-between text-center md:text-left transition-all duration-300 hover:bg-[#d81159] hover:border-[#d81159] hover:-translate-y-1 hover:shadow-[0_20px_44px_-16px_rgba(216,17,89,0.38)]">
                   <div className="space-y-4">
                     <span className="font-serif text-[28px] font-bold text-[#d81159] group-hover:text-white transition-colors duration-300 leading-none tabular-nums block">
                       {item.num}
@@ -247,14 +247,14 @@ export const AboutPage: React.FC<{
               </div>
             </div>
 
-            <div className="lg:col-span-7 space-y-5">
+            <div className="lg:col-span-7 space-y-5 text-center lg:text-left">
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#d81159] tabular-nums">
                 04 — Meet the Designer
               </p>
               <h2 className="font-serif text-[clamp(1.95rem,3.4vw,2.7rem)] font-bold leading-[1.15] tracking-[-0.02em] text-[#111111]">
                 Oh, and I’m Rabia.
               </h2>
-              <div className="space-y-4 text-[15px] leading-[1.75] text-[#45454C] max-w-[600px]">
+              <div className="space-y-4 text-[15px] leading-[1.75] text-[#45454C] max-w-[600px] mx-auto lg:mx-0">
                 <p>
                   The person behind AUVE, the designer behind the screens, and usually the one with
                   about fifteen ideas open at once.

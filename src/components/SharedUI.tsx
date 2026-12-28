@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, Check, Compass, Lightbulb, Menu, PenTool, Plus, 
 import type { RoutePage } from '../types';
 
 export const MARQUEE_PHRASE =
-  'A little room for new ideas. Now welcoming select projects for 2027.';
+  'BOOKINGS OPEN FOR JANUARY 2027';
 
 export const ScrollProgressBar: React.FC = () => {
   const { scrollYProgress } = useScroll();
@@ -126,12 +126,6 @@ export const Header: React.FC<{
 
   const isNavActive = (page: RoutePage) => {
     if (page === 'portfolio' && currentPage === 'case-study') return true;
-    if (
-      page === 'services' &&
-      ['service-brand', 'service-uiux', 'service-social'].includes(currentPage)
-    ) {
-      return true;
-    }
     return currentPage === page;
   };
 
@@ -227,7 +221,7 @@ export const Header: React.FC<{
                     onNavigate(item.page);
                     setMobileOpen(false);
                   }}
-                  className={`text-left py-2 text-[15px] font-medium border-b border-black/[0.06] ${
+                  className={`text-center py-2 text-[15px] font-medium border-b border-black/[0.06] ${
                     isNavActive(item.page) ? 'text-[#d81159]' : 'text-[#111111]'
                   }`}
                 >
@@ -322,12 +316,12 @@ export const CTASection: React.FC<{
     <section className="max-w-[1200px] mx-auto px-5 md:px-10 py-14 md:py-20">
       <Reveal>
         <div className="bg-[#ECECEE] rounded-2xl p-8 md:p-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-          <div className="md:col-span-6 space-y-4">
+          <div className="md:col-span-6 space-y-4 text-center md:text-left">
             <h2 className="text-[clamp(1.75rem,3vw,2.25rem)] font-medium tracking-[-0.02em] leading-[1.15] text-[#111111] text-balance">
               {title}
             </h2>
-            <p className="text-[15px] text-[#4B4B52] max-w-md">{subtitle}</p>
-            <div className="pt-2">
+            <p className="text-[15px] text-[#4B4B52] max-w-md mx-auto md:mx-0">{subtitle}</p>
+            <div className="pt-2 flex justify-center md:justify-start">
               <button
                 type="button"
                 onClick={onAction}
@@ -368,8 +362,8 @@ export const Footer: React.FC<{
 }> = ({ onNavigate, onOpenInquiry, onExploreProducts }) => (
   <footer className="w-full bg-[#0C0C0E] text-white">
     <div className="max-w-[1200px] mx-auto px-5 md:px-10 pt-14 md:pt-16 pb-10">
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-start pb-12 border-b border-white/10">
-        <div className="md:col-span-6 space-y-4">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-center md:items-start pb-12 border-b border-white/10 text-center md:text-left">
+        <div className="md:col-span-6 space-y-4 flex flex-col items-center md:items-start">
           <button
             type="button"
             onClick={() => onNavigate('home')}
@@ -379,7 +373,7 @@ export const Footer: React.FC<{
             <img
               src="/assets/aistudio/Auve_Logo_white_532681ac.png"
               alt="AUVÉ by Rabia"
-              className="h-20 sm:h-24 w-auto object-contain -ml-3"
+              className="h-20 sm:h-24 w-auto object-contain md:-ml-3"
             />
           </button>
           <p className="text-[13px] text-white/80 font-medium">AUVE — By Rabia</p>
@@ -390,7 +384,7 @@ export const Footer: React.FC<{
         </div>
 
         <div className="md:col-span-6 md:justify-self-end grid grid-cols-2 gap-12 sm:gap-20 text-[14px]">
-          <div className="flex flex-col gap-3 items-start">
+          <div className="flex flex-col gap-3 items-center md:items-start">
             <span className="text-[11px] uppercase tracking-[0.2em] text-white/45 mb-1 font-semibold">
               Work
             </span>
@@ -422,7 +416,7 @@ export const Footer: React.FC<{
               Products
             </button>
           </div>
-          <div className="flex flex-col gap-3 items-start">
+          <div className="flex flex-col gap-3 items-center md:items-start">
             <span className="text-[11px] uppercase tracking-[0.2em] text-white/45 mb-1 font-semibold">
               Explore
             </span>

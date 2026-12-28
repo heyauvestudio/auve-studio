@@ -273,7 +273,7 @@ export const ContactPage: React.FC<{
             className="pointer-events-none absolute right-[12%] -bottom-16 w-[220px] h-[280px] rotate-12 bg-gradient-to-tr from-white/0 via-white/[0.08] to-white/0 blur-sm"
           />
 
-          <div className="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="relative z-10 flex flex-col sm:flex-row items-center sm:items-end justify-between gap-4 text-center sm:text-left">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#ff6699] mb-3">
                 Project Inquiry
@@ -294,9 +294,9 @@ export const ContactPage: React.FC<{
         <div className="rounded-[28px] bg-[#FAF8F5] border border-black/[0.05] px-6 sm:px-10 md:px-14 lg:px-16 py-14 md:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             {/* Left Intro Column */}
-            <div className="lg:col-span-4 lg:sticky lg:top-[104px] space-y-6">
+            <div className="lg:col-span-4 lg:sticky lg:top-[104px] space-y-6 text-center lg:text-left">
               <Reveal>
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#d81159] mb-3">
+                <span className="inline-flex items-center justify-center lg:justify-start gap-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#d81159] mb-3">
                   <Sparkles className="w-3.5 h-3.5" />
                   Project Inquiry
                 </span>
@@ -310,7 +310,7 @@ export const ContactPage: React.FC<{
 
                 {/* Honest studio note echoing reference proof strip */}
                 <div className="mt-8 pt-6 border-t border-black/10 space-y-4">
-                  <div className="flex items-center gap-3.5">
+                  <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
                     <div className="w-11 h-11 rounded-full overflow-hidden border-2 border-white shadow-sm shrink-0 bg-[#141416]">
                       <img
                         src="/assets/aistudio/WhatsApp_Image_2026-04-27_at_10.42.37_PM_e270826e.jpeg"

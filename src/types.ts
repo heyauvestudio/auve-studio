@@ -4,9 +4,6 @@ export type RoutePage =
   | 'portfolio'
   | 'case-study'
   | 'services'
-  | 'service-brand'
-  | 'service-uiux'
-  | 'service-social'
   | 'blogs'
   | 'shop'
   | 'contact';

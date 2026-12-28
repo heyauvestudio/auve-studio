@@ -34,7 +34,7 @@ export const PortfolioPage: React.FC<{
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5"
+            className="lg:col-span-5 text-center lg:text-left"
           >
             <h1 className="font-serif text-[clamp(2.15rem,3.9vw,3.15rem)] font-bold leading-[1.18] tracking-[-0.02em] text-[#111111] text-balance">
               Not just projects.
@@ -116,7 +116,7 @@ export const PortfolioPage: React.FC<{
               <div className="h-[290px] sm:h-[390px] w-full overflow-hidden">
                 <ProjectVisual theme={project.visualTheme} />
               </div>
-              <div className="bg-[#141416] text-white px-6 sm:px-8 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="bg-[#141416] text-white px-6 sm:px-8 py-6 flex flex-col sm:flex-row items-center sm:items-center justify-between gap-4 text-center sm:text-left">
                 <div>
                   <h2 className="text-[17px] font-semibold text-white mb-1">{project.title}</h2>
                   <p className="text-[14px] text-white/80 max-w-xl">{project.cardCaption}</p>
@@ -154,7 +154,7 @@ export const PortfolioPage: React.FC<{
                 <div className="h-[250px] sm:h-[270px] w-full overflow-hidden">
                   <ProjectVisual theme={project.visualTheme} variant="compact" />
                 </div>
-                <div className="bg-[#141416] text-white p-6 space-y-4">
+                <div className="bg-[#141416] text-white p-6 space-y-4 text-center md:text-left">
                   <div>
                     <h3 className="text-[16px] font-semibold mb-1">{project.title}</h3>
                     <p className="text-[14px] text-white/80 leading-[1.5]">

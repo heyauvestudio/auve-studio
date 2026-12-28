@@ -1,6 +1,6 @@
 import 'dotenv/config';
 import express from 'express';
-import nodemailer from 'nodemailer';
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -8,9 +8,17 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const DEFAULT_RECIPIENT = 'heyauvestudio@gmail.com';
+const DEFAULT_FROM_EMAIL = 'AUVÉ Studio <onboarding@resend.dev>';
+const RESEND_API_URL = 'https://api.resend.com/emails';
+const RESEND_TIMEOUT_MS = 12000;
 const PORT = Number(process.env.PORT) || 3000;
 const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
 const RATE_LIMIT_MAX_REQUESTS = 5;
+
+const GUIDE_BASE_DIRS = [
+  path.resolve(__dirname, 'public', 'guides'),
+  path.resolve(__dirname, 'dist', 'guides'),
+];
 
 const submissionTimestamps = new Map<string, number[]>();
 
@@ -57,6 +65,98 @@ function isRateLimited(clientKey: string): boolean {
   recent.push(now);
   submissionTimestamps.set(clientKey, recent);
   return false;
+}
+
+function getMailConfig() {
+  const apiKey = (process.env.RESEND_API_KEY || '').trim();
+  const from = cleanHeaderValue(process.env.RESEND_FROM_EMAIL || DEFAULT_FROM_EMAIL, 200) || DEFAULT_FROM_EMAIL;
+  const recipient = cleanHeaderValue(process.env.CONTACT_TO_EMAIL || DEFAULT_RECIPIENT, 200) || DEFAULT_RECIPIENT;
+  return { apiKey, from, recipient };
+}
+
+function resolveGuideFilePath(filename: string): string | null {
+  for (const baseDir of GUIDE_BASE_DIRS) {
+    const candidate = path.resolve(baseDir, filename);
+    if (candidate.startsWith(baseDir + path.sep) && fs.existsSync(candidate)) {
+      return candidate;
+    }
+  }
+  return null;
+}
+
+interface ResendAttachment {
+  filename: string;
+  content: string;
+}
+
+interface ResendEmailPayload {
+  from: string;
+  to: string[];
+  reply_to?: string;
+  subject: string;
+  text: string;
+  html: string;
+  attachments?: ResendAttachment[];
+}
+
+interface ResendResult {
+  ok: boolean;
+  status: number;
+  isDomainRestriction: boolean;
+  message: string;
+}
+
+async function sendResendEmail(apiKey: string, payload: ResendEmailPayload): Promise<ResendResult> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), RESEND_TIMEOUT_MS);
+
+  try {
+    const response = await fetch(RESEND_API_URL, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(payload),
+      signal: controller.signal,
+    });
+
+    const data = (await response.json().catch(() => ({}))) as {
+      id?: string;
+      message?: string;
+      name?: string;
+    };
+
+    if (response.ok) {
+      return { ok: true, status: response.status, isDomainRestriction: false, message: '' };
+    }
+
+    const rawMessage = typeof data.message === 'string' ? data.message : `HTTP ${response.status}`;
+    const lower = rawMessage.toLowerCase();
+    const isDomainRestriction =
+      response.status === 403 &&
+      (lower.includes('verify a domain') ||
+        lower.includes('only send testing emails') ||
+        lower.includes('testing emails') ||
+        lower.includes('not verified'));
+
+    return {
+      ok: false,
+      status: response.status,
+      isDomainRestriction,
+      message: rawMessage.slice(0, 240),
+    };
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'network error';
+    return {
+      ok: false,
+      status: 502,
+      isDomainRestriction: false,
+      message: message.slice(0, 240),
+    };
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 interface InquiryRow {
@@ -115,7 +215,7 @@ function buildEmailContent(rows: InquiryRow[], senderName: string, senderEmail: 
             </p>
           </div>
           <p style="margin:22px 0 0;font-size:12px;color:#6b6b73;line-height:1.6;">
-            Hit <strong>Reply</strong> in Gmail to respond directly to ${escapeHtml(senderName)} at
+            Hit <strong>Reply</strong> in your inbox to respond directly to ${escapeHtml(senderName)} at
             <a href="mailto:${encodeURIComponent(senderEmail)}" style="color:#d81159;text-decoration:none;font-weight:600;">
               ${escapeHtml(senderEmail)}
             </a>.
@@ -128,10 +228,94 @@ function buildEmailContent(rows: InquiryRow[], senderName: string, senderEmail: 
   return { text: plainLines.join('\n'), html };
 }
 
+interface ServiceGuideMeta {
+  title: string;
+  tagline: string;
+  timeline: string;
+  idealFor: string[];
+  keywords: string[];
+  filename: string;
+}
+
+const SERVICE_GUIDES: Record<string, ServiceGuideMeta> = {
+  brand: {
+    title: 'Brand Identity Design',
+    tagline:
+      'Creating distinctive, recognizable visual identities built to last beyond fleeting trends.',
+    timeline: '3–5 Weeks',
+    idealFor: [
+      'Early-stage founders launching a new brand',
+      'Growing businesses refreshing an inconsistent identity',
+      'Product, lifestyle, and hospitality concepts',
+      'Studios ready to scale with cohesive direction',
+    ],
+    keywords: ['Logo System', 'Color Palette', 'Typography', 'Brand Guide'],
+    filename: 'auve-brand-identity-guide.pdf',
+  },
+  uiux: {
+    title: 'UI/UX & Digital Product Design',
+    tagline:
+      'Designing intuitive websites, apps, and digital experiences with clarity and modern restraint.',
+    timeline: '3–6 Weeks',
+    idealFor: [
+      'Startups building a new digital product',
+      'Businesses redesigning an existing website',
+      'Companies launching a mobile application',
+      'Founders improving the usability of their platform',
+    ],
+    keywords: ['User Flows', 'Wireframes', 'Interface Design', 'Prototyping'],
+    filename: 'auve-uiux-design-guide.pdf',
+  },
+  social: {
+    title: 'Social Media Management',
+    tagline:
+      'Bringing your brand personality into everyday feeds with cohesive, thoughtful visuals.',
+    timeline: 'Monthly or Per-Campaign',
+    idealFor: [
+      'Businesses building their social media presence',
+      'Brands that need consistent visual content',
+      'Founders who want professional-looking posts',
+      'Brands launching campaigns or promotions',
+    ],
+    keywords: ['Visual Feed', 'Carousels', 'Story Templates', 'Brand Voice'],
+    filename: 'auve-social-media-guide.pdf',
+  },
+};
+
+function getServiceGuide(serviceKey: string): ServiceGuideMeta | undefined {
+  if (!Object.prototype.hasOwnProperty.call(SERVICE_GUIDES, serviceKey)) {
+    return undefined;
+  }
+  return SERVICE_GUIDES[serviceKey];
+}
+
 async function startServer() {
   const app = express();
   app.set('trust proxy', 1);
   app.use(express.json({ limit: '64kb' }));
+
+  app.get('/api/service-guide/download/:serviceKey', (req, res) => {
+    const serviceKey = cleanText(req.params.serviceKey, 30).toLowerCase();
+    const guide = getServiceGuide(serviceKey);
+    if (!guide) {
+      res.status(404).json({ ok: false, error: 'Service guide not found.' });
+      return;
+    }
+
+    const filePath = resolveGuideFilePath(guide.filename);
+    if (!filePath) {
+      res.status(404).json({ ok: false, error: 'PDF guide file is not available right now.' });
+      return;
+    }
+
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.download(filePath, guide.filename, (err) => {
+      if (err && !res.headersSent) {
+        res.status(500).json({ ok: false, error: 'Could not download the PDF guide.' });
+      }
+    });
+  });
 
   app.post('/api/contact', async (req, res) => {
     const body = req.body && typeof req.body === 'object' ? (req.body as Record<string, unknown>) : {};
@@ -185,16 +369,13 @@ async function startServer() {
       return;
     }
 
-    const gmailUser = (process.env.GMAIL_USER || '').trim();
-    const gmailAppPassword = (process.env.GMAIL_APP_PASSWORD || '').replace(/\s+/g, '');
-    const recipient = (process.env.CONTACT_TO_EMAIL || gmailUser || DEFAULT_RECIPIENT).trim();
-
-    if (!gmailUser || !gmailAppPassword) {
+    const { apiKey, from, recipient } = getMailConfig();
+    if (!apiKey) {
       res.status(503).json({
         ok: false,
         configured: false,
         error:
-          'Direct email sending is not connected yet. You can send your inquiry directly via email below.',
+          'Direct email sending is not connected yet. Add RESEND_API_KEY in Secrets, or send your inquiry via email below.',
       });
       return;
     }
@@ -223,153 +404,27 @@ async function startServer() {
     const subject = cleanHeaderValue(`New AUVÉ Inquiry — ${name} (${subjectLabel})`, 180);
     const { text, html } = buildEmailContent(rows, name, email, projectDesc);
 
-    try {
-      const transporter = nodemailer.createTransport({
-        host: 'smtp.gmail.com',
-        port: 465,
-        secure: true,
-        auth: {
-          user: gmailUser,
-          pass: gmailAppPassword,
-        },
-      });
+    const result = await sendResendEmail(apiKey, {
+      from,
+      to: [recipient],
+      reply_to: email,
+      subject,
+      text,
+      html,
+    });
 
-      await transporter.sendMail({
-        from: `"AUVÉ Website" <${gmailUser}>`,
-        to: recipient,
-        replyTo: email,
-        subject,
-        text,
-        html,
-      });
-
-      res.status(200).json({ ok: true, delivered: true });
-    } catch (err) {
-      console.error('Contact form email delivery failed:', err instanceof Error ? err.message : 'unknown error');
+    if (!result.ok) {
+      console.error(`Contact form delivery failed (status ${result.status}):`, result.message);
       res.status(502).json({
         ok: false,
         error:
           'We could not deliver your inquiry automatically right now. Please use the direct email link below so your note still reaches Rabia.',
       });
+      return;
     }
-  });
 
-  const SERVICE_GUIDES: Record<
-    string,
-    {
-      title: string;
-      tagline: string;
-      timeline: string;
-      idealFor: string[];
-      deliverables: string[];
-      packages: { name: string; price: string; note: string }[];
-    }
-  > = {
-    brand: {
-      title: 'Brand Identity Design',
-      tagline:
-        'Creating distinctive, recognizable visual identities built to last beyond fleeting trends.',
-      timeline: '3–5 Weeks',
-      idealFor: [
-        'Early-stage founders launching a new brand',
-        'Growing businesses refreshing an inconsistent identity',
-        'Product, lifestyle, and hospitality concepts',
-      ],
-      deliverables: [
-        'Primary & secondary logo variations',
-        'Submark / icon mark',
-        'Curated color palette & typography system',
-        'Brand guideline booklet (PDF)',
-        'Final print & web-ready master files',
-      ],
-      packages: [
-        {
-          name: 'Brand Starter',
-          price: 'Starting from ₹10,000',
-          note: 'Primary logo, palette, typography selection, and basic guidelines.',
-        },
-        {
-          name: 'Brand Identity',
-          price: 'Starting from ₹18,000',
-          note: 'Complete logo suite, color & type system, and comprehensive brand guidelines.',
-        },
-        {
-          name: 'Brand Identity + Social Kit',
-          price: 'Custom quote',
-          note: 'Full visual identity paired with social templates and launch direction.',
-        },
-      ],
-    },
-    uiux: {
-      title: 'UI/UX & Digital Product Design',
-      tagline:
-        'Designing intuitive websites, apps, and digital experiences with clarity and modern restraint.',
-      timeline: '3–6 Weeks',
-      idealFor: [
-        'Startups shaping a new digital product',
-        'Brands redesigning an existing website',
-        'Founders improving usability and conversion flows',
-      ],
-      deliverables: [
-        'Information architecture & user flows',
-        'Wireframes & interactive prototype',
-        'High-fidelity UI designs (desktop & mobile)',
-        'Reusable Figma design system & tokens',
-        'Developer-ready handoff specs',
-      ],
-      packages: [
-        {
-          name: 'Website UI Design',
-          price: 'Custom scope',
-          note: 'Editorial marketing websites and responsive landing experiences.',
-        },
-        {
-          name: 'Web App / SaaS UI/UX',
-          price: 'Custom scope',
-          note: 'Dashboards, onboarding, and multi-screen product workflows.',
-        },
-        {
-          name: 'Mobile App Design',
-          price: 'Custom scope',
-          note: 'End-to-end iOS/Android interfaces and clickable prototypes.',
-        },
-      ],
-    },
-    social: {
-      title: 'Social Media Design',
-      tagline:
-        'Bringing your brand personality into everyday feeds with cohesive, thoughtful visuals.',
-      timeline: 'Monthly or Per-Campaign',
-      idealFor: [
-        'Brands building a recognizable online presence',
-        'Founders launching new drops or campaigns',
-        'Teams needing consistent monthly creative support',
-      ],
-      deliverables: [
-        'High-resolution feed & carousel graphics',
-        'Story templates & highlight systems',
-        'Brand-aligned visual direction',
-        'Editable templates when applicable',
-      ],
-      packages: [
-        {
-          name: 'Starter Monthly Plan',
-          price: 'Custom monthly',
-          note: 'Consistent monthly feed posts and foundational templates.',
-        },
-        {
-          name: 'Growth Monthly Plan',
-          price: 'Custom monthly',
-          note: 'Feed posts, storytelling carousels, and story design.',
-        },
-        {
-          name: 'Individual Deliverables',
-          price: 'Per project',
-          note: 'Single carousels, launch kits, posts, or story sets.',
-        },
-      ],
-    },
-  };
+    res.status(200).json({ ok: true, delivered: true });
+  });
 
   app.post('/api/service-guide', async (req, res) => {
     const body = req.body && typeof req.body === 'object' ? (req.body as Record<string, unknown>) : {};
@@ -391,7 +446,7 @@ async function startServer() {
     const name = cleanHeaderValue(body.name, 120);
     const email = cleanHeaderValue(body.email, 180);
     const serviceKey = cleanText(body.serviceKey, 30).toLowerCase();
-    const guide = SERVICE_GUIDES[serviceKey];
+    const guide = getServiceGuide(serviceKey);
 
     if (!name) {
       res.status(400).json({ ok: false, error: 'Please enter your name.' });
@@ -406,16 +461,38 @@ async function startServer() {
       return;
     }
 
-    const gmailUser = (process.env.GMAIL_USER || '').trim();
-    const gmailAppPassword = (process.env.GMAIL_APP_PASSWORD || '').replace(/\s+/g, '');
-    const ownerEmail = (process.env.CONTACT_TO_EMAIL || gmailUser || DEFAULT_RECIPIENT).trim();
+    const downloadUrl = `/api/service-guide/download/${encodeURIComponent(serviceKey)}`;
+    const { apiKey, from, recipient } = getMailConfig();
 
-    if (!gmailUser || !gmailAppPassword) {
+    if (!apiKey) {
       res.status(503).json({
         ok: false,
         configured: false,
+        downloadUrl,
         error:
-          'Automated email delivery is not connected yet. You can preview the guide online or email Rabia directly below.',
+          'Automated email delivery is not connected yet. You can download the PDF guide directly below right now.',
+      });
+      return;
+    }
+
+    const pdfPath = resolveGuideFilePath(guide.filename);
+    if (!pdfPath) {
+      res.status(500).json({
+        ok: false,
+        error: 'The service guide PDF is temporarily unavailable. Please email Rabia directly below.',
+      });
+      return;
+    }
+
+    let pdfBase64: string;
+    try {
+      const pdfBuffer = await fs.promises.readFile(pdfPath);
+      pdfBase64 = pdfBuffer.toString('base64');
+    } catch (err) {
+      console.error('Failed to read service guide PDF:', err instanceof Error ? err.message : 'unknown error');
+      res.status(500).json({
+        ok: false,
+        error: 'Could not prepare the PDF booklet right now. Please email Rabia directly below.',
       });
       return;
     }
@@ -424,25 +501,23 @@ async function startServer() {
       `Hi ${name},`,
       '',
       `Thank you for requesting the AUVÉ Service Guide for ${guide.title}.`,
+      'Your branded PDF booklet is attached to this email.',
       '',
       guide.tagline,
       `Typical Timeline: ${guide.timeline}`,
       '',
+      'Focus Areas:',
+      ...guide.keywords.map((item) => `- ${item}`),
+      '',
       'Ideal For:',
       ...guide.idealFor.map((item) => `- ${item}`),
       '',
-      'What Is Included:',
-      ...guide.deliverables.map((item) => `- ${item}`),
-      '',
-      'Packages & Options:',
-      ...guide.packages.map((pkg) => `- ${pkg.name} (${pkg.price}): ${pkg.note}`),
-      '',
-      'Ready to chat about your idea? Simply reply to this email to reach Rabia directly.',
+      'Ready to chat about your idea? Simply reply to this email to reach Rabia directly — we will tailor scope and next steps around your goals.',
       '',
       'Warmly,',
       'Rabia — AUVÉ Studio',
       'https://www.instagram.com/auve_studio/',
-      'heyauvestudio@gmail.com',
+      recipient,
     ].join('\n');
 
     const guideHtml = `
@@ -450,7 +525,7 @@ async function startServer() {
         <div style="max-width:620px;margin:0 auto;background:#ffffff;border:1px solid #eae7e2;border-radius:18px;overflow:hidden;">
           <div style="background:#0b0b0d;padding:28px 32px;">
             <p style="margin:0 0 8px;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:#ff6699;font-weight:700;">
-              AUVÉ Studio · Service Guide Booklet
+              AUVÉ Studio · Service Guide PDF
             </p>
             <h1 style="margin:0;font-size:26px;font-weight:700;color:#ffffff;font-family:Georgia,serif;">
               ${escapeHtml(guide.title)}
@@ -461,39 +536,27 @@ async function startServer() {
           </div>
           <div style="padding:28px 32px;">
             <p style="margin:0 0 18px;font-size:14.5px;line-height:1.65;color:#2b2b30;">
-              Hi ${escapeHtml(name)}, thanks for reaching out! Here is your overview of how we work together on <strong>${escapeHtml(guide.title)}</strong>.
+              Hi ${escapeHtml(name)}, thanks for reaching out! Your <strong>${escapeHtml(guide.title)}</strong> PDF booklet is attached to this email.
             </p>
             <div style="background:#faf8f5;border-left:3px solid #d81159;padding:12px 16px;border-radius:6px;margin-bottom:22px;">
               <p style="margin:0;font-size:12px;text-transform:uppercase;letter-spacing:0.12em;color:#66666e;font-weight:600;">Typical Timeline</p>
               <p style="margin:4px 0 0;font-size:15px;font-weight:700;color:#111111;">${escapeHtml(guide.timeline)}</p>
             </div>
-            <h2 style="margin:20px 0 8px;font-size:15px;font-family:Georgia,serif;color:#111111;">Ideal For</h2>
-            <ul style="margin:0 0 18px;padding-left:18px;font-size:14px;line-height:1.65;color:#3b3b42;">
-              ${guide.idealFor.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}
-            </ul>
-            <h2 style="margin:20px 0 8px;font-size:15px;font-family:Georgia,serif;color:#111111;">Key Deliverables</h2>
-            <ul style="margin:0 0 20px;padding-left:18px;font-size:14px;line-height:1.65;color:#3b3b42;">
-              ${guide.deliverables.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}
-            </ul>
-            <h2 style="margin:20px 0 10px;font-size:15px;font-family:Georgia,serif;color:#111111;">Packages &amp; Options</h2>
-            <table style="width:100%;border-collapse:collapse;margin-bottom:24px;">
-              ${guide.packages
+            <h2 style="margin:20px 0 10px;font-size:15px;font-family:Georgia,serif;color:#111111;">Focus Areas</h2>
+            <p style="margin:0 0 20px;">
+              ${guide.keywords
                 .map(
-                  (pkg) => `
-                <tr>
-                  <td style="padding:12px;border-bottom:1px solid #ececef;vertical-align:top;">
-                    <strong style="font-size:14px;color:#111111;">${escapeHtml(pkg.name)}</strong>
-                    <div style="font-size:12.5px;color:#66666e;margin-top:3px;">${escapeHtml(pkg.note)}</div>
-                  </td>
-                  <td style="padding:12px;border-bottom:1px solid #ececef;vertical-align:top;text-align:right;white-space:nowrap;font-size:13px;font-weight:700;color:#d81159;">
-                    ${escapeHtml(pkg.price)}
-                  </td>
-                </tr>`
+                  (kw) =>
+                    `<span style="display:inline-block;margin:0 6px 6px 0;padding:6px 12px;border-radius:999px;background:#ececee;color:#111111;font-size:11.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;">${escapeHtml(kw)}</span>`
                 )
                 .join('')}
-            </table>
+            </p>
+            <h2 style="margin:20px 0 8px;font-size:15px;font-family:Georgia,serif;color:#111111;">Ideal For</h2>
+            <ul style="margin:0 0 22px;padding-left:18px;font-size:14px;line-height:1.65;color:#3b3b42;">
+              ${guide.idealFor.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}
+            </ul>
             <p style="margin:0;font-size:13.5px;line-height:1.65;color:#44444b;">
-              Have a question or ready to book a slot? Simply reply to this email — it goes straight to Rabia at <strong>heyauvestudio@gmail.com</strong>.
+              Have a question or ready to book a slot? Simply reply to this email — it goes straight to Rabia at <strong>${escapeHtml(recipient)}</strong>.
             </p>
             <p style="margin:18px 0 0;font-size:12.5px;color:#77777e;">
               Warmly,<br/>
@@ -504,44 +567,64 @@ async function startServer() {
       </div>
     `;
 
-    try {
-      const transporter = nodemailer.createTransport({
-        host: 'smtp.gmail.com',
-        port: 465,
-        secure: true,
-        auth: {
-          user: gmailUser,
-          pass: gmailAppPassword,
+    const visitorResult = await sendResendEmail(apiKey, {
+      from,
+      to: [email],
+      reply_to: recipient,
+      subject: cleanHeaderValue(`Your AUVÉ Service Guide — ${guide.title}`, 180),
+      text: plainText,
+      html: guideHtml,
+      attachments: [
+        {
+          filename: guide.filename,
+          content: pdfBase64,
         },
-      });
+      ],
+    });
 
-      await transporter.sendMail({
-        from: `"AUVÉ Studio" <${gmailUser}>`,
-        to: email,
-        replyTo: ownerEmail,
-        subject: cleanHeaderValue(`Your AUVÉ Service Guide — ${guide.title}`, 180),
-        text: plainText,
-        html: guideHtml,
-      });
+    const ownerNotification = await sendResendEmail(apiKey, {
+      from,
+      to: [recipient],
+      reply_to: email,
+      subject: cleanHeaderValue(`Service Guide Requested — ${name} (${guide.title})`, 180),
+      text: `${name} (${email}) requested the ${guide.title} service guide PDF.${visitorResult.ok ? '' : ' (Automated visitor email was blocked until a custom sender domain is verified.)'}`,
+      html: `<p style="font-family:sans-serif;font-size:14px;color:#111;"><strong>${escapeHtml(name)}</strong> (<a href="mailto:${encodeURIComponent(email)}">${escapeHtml(email)}</a>) requested the <strong>${escapeHtml(guide.title)}</strong> service guide PDF.</p>${visitorResult.ok ? '' : '<p style="font-family:sans-serif;font-size:13px;color:#b80d4b;">Note: The automated email to this visitor was not sent because a verified custom sender domain is not configured in Resend yet. They were offered the direct PDF download link.</p>'}`,
+    });
 
-      await transporter.sendMail({
-        from: `"AUVÉ Website" <${gmailUser}>`,
-        to: ownerEmail,
-        replyTo: email,
-        subject: cleanHeaderValue(`Service Guide Requested — ${name} (${guide.title})`, 180),
-        text: `${name} (${email}) requested the ${guide.title} service guide booklet.`,
-        html: `<p style="font-family:sans-serif;font-size:14px;color:#111;"><strong>${escapeHtml(name)}</strong> (<a href="mailto:${encodeURIComponent(email)}">${escapeHtml(email)}</a>) requested the <strong>${escapeHtml(guide.title)}</strong> service guide booklet.</p>`,
-      });
+    if (!ownerNotification.ok) {
+      console.error(
+        `Service guide owner notification failed (status ${ownerNotification.status}):`,
+        ownerNotification.message
+      );
+    }
 
-      res.status(200).json({ ok: true, delivered: true });
-    } catch (err) {
-      console.error('Service guide email delivery failed:', err instanceof Error ? err.message : 'unknown error');
+    if (!visitorResult.ok) {
+      console.error(
+        `Service guide visitor email failed (status ${visitorResult.status}):`,
+        visitorResult.message
+      );
+
+      if (visitorResult.isDomainRestriction) {
+        res.status(403).json({
+          ok: false,
+          domainRequired: true,
+          downloadUrl,
+          error:
+            'Automatic emailing to visitor addresses needs a verified sender domain in Resend. You can download the PDF guide right now below.',
+        });
+        return;
+      }
+
       res.status(502).json({
         ok: false,
+        downloadUrl,
         error:
-          'We could not email the booklet right now. You can preview the guide online or email Rabia directly below.',
+          'We could not email the PDF guide right now. You can download it directly below or email Rabia.',
       });
+      return;
     }
+
+    res.status(200).json({ ok: true, delivered: true, downloadUrl });
   });
 
   app.all('/api/*', (_req, res) => {

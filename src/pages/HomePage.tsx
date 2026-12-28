@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, ChevronRight } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { CASE_STUDIES, HOME_FEATURED_IDS, TESTIMONIALS } from '../data/studioData';
 import type { RoutePage } from '../types';
 import { ProjectVisual } from '../components/StudioVisuals';
@@ -11,6 +11,17 @@ export const HomePage: React.FC<{
   onSelectProject: (id: string) => void;
   onOpenInquiry: (preset?: string) => void;
 }> = ({ onNavigate, onSelectProject, onOpenInquiry }) => {
+  const [testimonialIdx, setTestimonialIdx] = useState(0);
+  const [testimonialPaused, setTestimonialPaused] = useState(false);
+
+  useEffect(() => {
+    if (testimonialPaused) return;
+    const timer = window.setInterval(() => {
+      setTestimonialIdx((prev) => (prev + 1) % TESTIMONIALS.length);
+    }, 5200);
+    return () => window.clearInterval(timer);
+  }, [testimonialPaused]);
+
   const featuredProjects = HOME_FEATURED_IDS.map((id) =>
     CASE_STUDIES.find((c) => c.id === id)
   ).filter((c): c is NonNullable<typeof c> => Boolean(c));
@@ -22,7 +33,7 @@ export const HomePage: React.FC<{
       description:
         'Giving businesses a visual identity of their own, from the first logo sketch to a complete brand world.',
       cta: 'Get Info',
-      page: 'service-brand' as RoutePage,
+      page: 'services' as RoutePage,
     },
     {
       num: '02',
@@ -30,7 +41,7 @@ export const HomePage: React.FC<{
       description:
         'Turning ideas into digital experiences that feel intuitive, look considered, and make sense to the people using them.',
       cta: 'Get Info',
-      page: 'service-uiux' as RoutePage,
+      page: 'services' as RoutePage,
     },
     {
       num: '03',
@@ -38,7 +49,7 @@ export const HomePage: React.FC<{
       description:
         'Bringing your brand personality into the digital world through cohesive, creative, and thoughtfully designed content.',
       cta: 'Get Info',
-      page: 'service-social' as RoutePage,
+      page: 'services' as RoutePage,
     },
   ];
 
@@ -52,7 +63,7 @@ export const HomePage: React.FC<{
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-6 space-y-5"
+            className="lg:col-span-6 space-y-5 text-center lg:text-left"
           >
             <p className="text-[11px] md:text-[12px] font-semibold uppercase tracking-[0.22em] text-[#d81159] tabular-nums">
               01 · AUVE
@@ -60,11 +71,11 @@ export const HomePage: React.FC<{
             <h1 className="font-serif text-[clamp(2.45rem,4.5vw,3.75rem)] font-bold leading-[1.12] tracking-[-0.02em] text-[#111111] text-balance">
               Independent Creative Studio &amp; Product House
             </h1>
-            <p className="text-[16px] md:text-[17px] leading-[1.65] text-[#4E4E55] max-w-[490px] pt-1">
+            <p className="text-[16px] md:text-[17px] leading-[1.65] text-[#4E4E55] max-w-[490px] mx-auto lg:mx-0 pt-1">
               An independent creative studio by Rabia, exploring the intersection of thoughtful
               design, original ideas, and digital products.
             </p>
-            <div className="pt-3 flex flex-wrap items-center gap-3.5">
+            <div className="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
               <button
                 type="button"
                 onClick={() => onNavigate('portfolio')}
@@ -165,14 +176,14 @@ export const HomePage: React.FC<{
             </div>
 
             {/* Right Text Column */}
-            <div className="lg:col-span-7 space-y-5">
+            <div className="lg:col-span-7 space-y-5 text-center lg:text-left">
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#d81159] tabular-nums">
                 02 · About AUVE
               </p>
               <h2 className="font-serif text-[clamp(2rem,3.4vw,2.75rem)] font-bold leading-[1.15] tracking-[-0.02em] text-[#111111] text-balance">
                 A little introduction.
               </h2>
-              <div className="space-y-4 text-[15px] md:text-[16px] leading-[1.72] text-[#45454C] max-w-[580px] pt-1">
+              <div className="space-y-4 text-[15px] md:text-[16px] leading-[1.72] text-[#45454C] max-w-[580px] mx-auto lg:mx-0 pt-1">
                 <p>
                   AUVE is an independent creative studio founded by Rabia, built around a love for
                   design, visual storytelling, and the little details that make ideas special.
@@ -187,7 +198,7 @@ export const HomePage: React.FC<{
                   Every one of them is an opportunity to create something worth remembering.
                 </p>
               </div>
-              <div className="pt-3">
+              <div className="pt-3 flex justify-center lg:justify-start">
                 <button
                   type="button"
                   onClick={() => onNavigate('about')}
@@ -205,7 +216,7 @@ export const HomePage: React.FC<{
       {/* 03. What AUVE creates — 3 Numbered Bordered Cards turning pink on hover */}
       <section className="max-w-[1160px] mx-auto px-5 md:px-10 py-16 md:py-24">
         <Reveal>
-          <div className="max-w-none mb-12 space-y-3">
+          <div className="max-w-none mb-12 space-y-3 text-center md:text-left">
             <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#d81159] tabular-nums">
               03 · Services &amp; Capabilities
             </p>
@@ -220,7 +231,7 @@ export const HomePage: React.FC<{
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {services.map((service, i) => (
               <Reveal key={service.num} delay={i * 0.07}>
-                <div className="group h-full rounded-2xl border border-black/10 bg-white p-8 flex flex-col justify-between transition-all duration-300 hover:bg-[#d81159] hover:border-[#d81159] hover:-translate-y-1 hover:shadow-[0_20px_44px_-16px_rgba(216,17,89,0.4)]">
+                <div className="group h-full rounded-2xl border border-black/10 bg-white p-8 flex flex-col justify-between text-center md:text-left transition-all duration-300 hover:bg-[#d81159] hover:border-[#d81159] hover:-translate-y-1 hover:shadow-[0_20px_44px_-16px_rgba(216,17,89,0.4)]">
                   <div>
                     <span className="font-serif text-[30px] font-bold text-[#d81159] group-hover:text-white transition-colors duration-300 leading-none tabular-nums block mb-6">
                       {service.num}
@@ -232,7 +243,7 @@ export const HomePage: React.FC<{
                       {service.description}
                     </p>
                   </div>
-                  <div className="pt-8">
+                  <div className="pt-8 flex justify-center md:justify-start">
                     <button
                       type="button"
                       onClick={() => onNavigate(service.page)}
@@ -251,7 +262,7 @@ export const HomePage: React.FC<{
       {/* 06. Out of the sketchbook, into the world — 2-Column Case Study Showcase */}
       <section className="max-w-[1160px] mx-auto px-5 md:px-10 py-16 md:py-24">
         <Reveal>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div className="flex flex-col md:flex-row md:items-end items-center justify-between gap-6 mb-12 text-center md:text-left">
             <div className="max-w-xl space-y-3">
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#d81159] tabular-nums">
                 04 · Out of the sketchbook, into the world.
@@ -281,7 +292,7 @@ export const HomePage: React.FC<{
                   <div className="h-[250px] sm:h-[290px] w-full overflow-hidden">
                     <ProjectVisual theme={project.visualTheme} variant="card" />
                   </div>
-                  <div className="p-7 flex-1 flex flex-col justify-between space-y-4">
+                  <div className="p-7 flex-1 flex flex-col justify-between space-y-4 text-center md:text-left">
                     <div className="space-y-2">
                       <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#d81159]">
                         Project 0{idx + 1} · {project.scope}
@@ -296,7 +307,7 @@ export const HomePage: React.FC<{
                         {project.cardCaption}
                       </p>
                     </div>
-                    <span className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#111111] underline underline-offset-4 decoration-black/25 group-hover:text-[#d81159] group-hover:decoration-[#d81159] transition-colors pt-1 w-fit">
+                    <span className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#111111] underline underline-offset-4 decoration-black/25 group-hover:text-[#d81159] group-hover:decoration-[#d81159] transition-colors pt-1 w-fit mx-auto md:mx-0">
                       Read Full Case Study
                       <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                     </span>
@@ -327,18 +338,18 @@ export const HomePage: React.FC<{
               aria-hidden="true"
               className="pointer-events-none absolute -right-24 -top-24 w-[360px] h-[360px] rounded-full opacity-25 blur-3xl bg-[#d81159]"
             />
-            <div className="relative z-10 lg:col-span-7 space-y-5">
+            <div className="relative z-10 lg:col-span-7 space-y-5 text-center lg:text-left">
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#ff6699] tabular-nums">
                 05 · The AUVE Shop
               </p>
               <h2 className="font-serif text-[clamp(1.95rem,3.4vw,2.85rem)] font-bold leading-[1.14] tracking-[-0.02em] text-white text-balance">
                 Good ideas deserve to exist beyond the screen.
               </h2>
-              <p className="text-[15px] md:text-[16px] leading-[1.7] text-white/75 max-w-xl">
+              <p className="text-[15px] md:text-[16px] leading-[1.7] text-white/75 max-w-xl mx-auto lg:mx-0">
                 A growing collection of digital products, creative resources, and thoughtfully made
                 tools — created by AUVE for curious minds and creative businesses.
               </p>
-              <div className="pt-3 flex flex-wrap items-center gap-4">
+              <div className="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-4">
                 <button
                   type="button"
                   onClick={() => onNavigate('shop')}
@@ -358,7 +369,7 @@ export const HomePage: React.FC<{
               ].map((item) => (
                 <div
                   key={item.label}
-                  className="rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-xs p-5 flex flex-col justify-between min-h-[112px]"
+                  className="rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-xs p-5 flex flex-col justify-between items-center lg:items-start text-center lg:text-left min-h-[112px]"
                 >
                   <span className="w-2 h-2 rounded-full bg-[#d81159]" aria-hidden="true" />
                   <div>
@@ -372,36 +383,109 @@ export const HomePage: React.FC<{
         </Reveal>
       </section>
 
-      {/* 06. Client Notes — No duplicates */}
-      <section className="max-w-[1160px] mx-auto px-5 md:px-10 py-16 md:py-24">
-        <Reveal className="max-w-none mb-12 space-y-3">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#d81159] tabular-nums">
-            06 · Client Notes
-          </p>
-          <h2 className="font-serif text-[clamp(1.9rem,3.2vw,2.65rem)] font-bold leading-[1.18] tracking-[-0.02em] text-[#111111] lg:whitespace-nowrap">
-            A few words from lovely people.
-          </h2>
-          <p className="text-[14.5px] md:text-[15.5px] leading-[1.68] text-[#4E4E55] pt-1 lg:whitespace-nowrap">
-            The best part of creating something together? Hearing how it feels on the other side.
-          </p>
+      {/* 06. Client Notes — Interactive Slideshow matching reference image */}
+      <section className="max-w-[1200px] mx-auto px-5 md:px-10 py-16 md:py-24 overflow-hidden">
+        <Reveal className="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6 text-center md:text-left">
+          <div className="space-y-3">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#d81159] tabular-nums">
+              06 · Client Notes
+            </p>
+            <h2 className="font-serif text-[clamp(1.9rem,3.2vw,2.65rem)] font-bold leading-[1.18] tracking-[-0.02em] text-[#111111]">
+              A few words from lovely people.
+            </h2>
+            <p className="text-[14.5px] md:text-[15.5px] leading-[1.68] text-[#4E4E55] pt-1">
+              The best part of creating something together? Hearing how it feels on the other side.
+            </p>
+          </div>
+
+          <div className="flex items-center justify-center md:justify-end gap-2.5 shrink-0">
+            <button
+              type="button"
+              onClick={() =>
+                setTestimonialIdx((prev) => (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length)
+              }
+              aria-label="Previous testimonial"
+              className="w-10 h-10 rounded-full border border-black/15 bg-white hover:border-[#d81159] hover:text-[#d81159] flex items-center justify-center transition-colors"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setTestimonialIdx((prev) => (prev + 1) % TESTIMONIALS.length)}
+              aria-label="Next testimonial"
+              className="w-10 h-10 rounded-full border border-black/15 bg-white hover:border-[#d81159] hover:text-[#d81159] flex items-center justify-center transition-colors"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
         </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
-          {TESTIMONIALS.map((item, idx) => (
-            <Reveal key={item.id} delay={idx * 0.08}>
-              <div className="h-full rounded-2xl border border-black/10 bg-white p-8 sm:p-9 flex flex-col justify-between space-y-7 shadow-[0_12px_32px_-20px_rgba(17,17,17,0.08)]">
-                <p className="font-serif italic text-[16px] leading-[1.72] text-[#1F1F23]">
-                  “{item.quote}”
-                </p>
-                <div className="pt-3 border-t border-black/[0.06] flex items-center justify-between gap-4">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#d81159]">
-                    — {item.author}, {item.company}
-                  </p>
-                  <span className="text-[11px] text-[#77777E]">{item.project}</span>
+        <div
+          onMouseEnter={() => setTestimonialPaused(true)}
+          onMouseLeave={() => setTestimonialPaused(false)}
+          className="relative"
+        >
+          {/* Desktop / Tablet horizontal slideshow with peeking cards matching screenshot */}
+          <div className="hidden md:block overflow-hidden">
+            <motion.div
+              animate={{ x: `${-testimonialIdx * 40}%` }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              className="flex items-stretch"
+            >
+              {[...TESTIMONIALS, ...TESTIMONIALS].map((item, idx) => (
+                <div
+                  key={`${item.id}-${idx}`}
+                  className="shrink-0 w-[40%] pr-6 flex"
+                >
+                  <div className="w-full rounded-2xl border border-black/[0.06] bg-white p-8 lg:p-9 flex flex-col justify-between gap-7 shadow-[0_12px_36px_-22px_rgba(17,17,17,0.12)]">
+                    <p className="font-serif text-[17px] lg:text-[18.5px] leading-[1.52] text-[#1A1A1D]">
+                      {item.quote}
+                    </p>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#d81159]">
+                      — {item.author}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            </Reveal>
-          ))}
+              ))}
+            </motion.div>
+          </div>
+
+          {/* Mobile centered single-card slideshow */}
+          <div className="md:hidden overflow-hidden">
+            <motion.div
+              key={TESTIMONIALS[testimonialIdx].id}
+              initial={{ opacity: 0, x: 24 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -24 }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              className="rounded-2xl border border-black/[0.06] bg-white p-7 text-center flex flex-col justify-between gap-6 shadow-[0_12px_36px_-22px_rgba(17,17,17,0.12)] min-h-[260px]"
+            >
+              <p className="font-serif text-[16.5px] leading-[1.58] text-[#1A1A1D]">
+                {TESTIMONIALS[testimonialIdx].quote}
+              </p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#d81159]">
+                — {TESTIMONIALS[testimonialIdx].author}
+              </p>
+            </motion.div>
+          </div>
+
+          {/* Slideshow indicator dots */}
+          <div className="mt-7 flex items-center justify-center gap-2">
+            {TESTIMONIALS.map((item, idx) => {
+              const active = idx === testimonialIdx;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setTestimonialIdx(idx)}
+                  aria-label={`Show testimonial ${idx + 1} from ${item.author}`}
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    active ? 'w-7 bg-[#d81159]' : 'w-2 bg-black/15 hover:bg-black/30'
+                  }`}
+                />
+              );
+            })}
+          </div>
         </div>
       </section>
 

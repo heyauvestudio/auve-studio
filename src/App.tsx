@@ -8,9 +8,6 @@ import { AboutPage } from './pages/AboutPage';
 import { PortfolioPage } from './pages/PortfolioPage';
 import { CaseStudyPage } from './pages/CaseStudyPage';
 import { ServicesPage } from './pages/ServicesPage';
-import { BrandIdentityPage } from './pages/BrandIdentityPage';
-import { UiUxPage } from './pages/UiUxPage';
-import { SocialMediaPage } from './pages/SocialMediaPage';
 import { BlogsPage } from './pages/BlogsPage';
 import { ShopPage } from './pages/ShopPage';
 import { ContactPage } from './pages/ContactPage';
@@ -28,9 +25,6 @@ const PAGE_LABELS: Record<RoutePage, string> = {
   portfolio: 'Portfolio',
   'case-study': 'Case Study',
   services: 'Services',
-  'service-brand': 'Brand Identity',
-  'service-uiux': 'UI/UX Design',
-  'service-social': 'Social Media Design',
   blogs: 'Blogs',
   shop: 'Shop',
   contact: 'Get in Touch',
@@ -39,13 +33,6 @@ const PAGE_LABELS: Record<RoutePage, string> = {
 function getFallbackEntry(currentPage: RoutePage): HistoryEntry {
   if (currentPage === 'case-study') {
     return { page: 'portfolio', label: PAGE_LABELS.portfolio };
-  }
-  if (
-    currentPage === 'service-brand' ||
-    currentPage === 'service-uiux' ||
-    currentPage === 'service-social'
-  ) {
-    return { page: 'services', label: PAGE_LABELS.services };
   }
   return { page: 'home', label: PAGE_LABELS.home };
 }
@@ -257,16 +244,9 @@ export default function App() {
       case 'services':
         return (
           <ServicesPage
-            onNavigate={handleNavigate}
             onOpenInquiry={handleOpenInquiry}
           />
         );
-      case 'service-brand':
-        return <BrandIdentityPage onOpenInquiry={handleOpenInquiry} />;
-      case 'service-uiux':
-        return <UiUxPage onOpenInquiry={handleOpenInquiry} />;
-      case 'service-social':
-        return <SocialMediaPage onOpenInquiry={handleOpenInquiry} />;
       case 'blogs':
         return <BlogsPage onNavigate={handleNavigate} />;
       case 'shop':

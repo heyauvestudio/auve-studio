@@ -381,8 +381,8 @@ export const BlogsPage: React.FC<{
                         />
                       </a>
 
-                      <div className="px-2.5 pt-4 pb-3 space-y-2">
-                        <div className="flex items-start justify-between gap-3">
+                      <div className="px-2.5 pt-4 pb-3 space-y-2 text-center md:text-left">
+                        <div className="flex flex-col items-center md:flex-row md:items-start justify-between gap-2 md:gap-3">
                           <h2 className="font-serif text-[17.5px] sm:text-[18px] font-bold leading-[1.3] tracking-[-0.015em] text-[#111111] line-clamp-2">
                             {article.title}
                           </h2>
@@ -391,7 +391,7 @@ export const BlogsPage: React.FC<{
                           </span>
                         </div>
 
-                        <div className="flex items-center gap-2 text-[11.5px] text-[#66666E]">
+                        <div className="flex items-center justify-center md:justify-start gap-2 text-[11.5px] text-[#66666E]">
                           <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#d81159]" />
                           <span className="font-medium text-[#3F3F46] capitalize truncate max-w-[160px]">
                             {article.category}
@@ -462,8 +462,8 @@ export const BlogsPage: React.FC<{
                         />
                       </div>
 
-                      <div className="px-2.5 pt-4 pb-3 space-y-2">
-                        <div className="flex items-start justify-between gap-3">
+                      <div className="px-2.5 pt-4 pb-3 space-y-2 text-center md:text-left">
+                        <div className="flex flex-col items-center md:flex-row md:items-start justify-between gap-2 md:gap-3">
                           <h2 className="font-serif text-[17.5px] sm:text-[18px] font-bold leading-[1.3] tracking-[-0.015em] text-[#111111] line-clamp-2">
                             {post.title}
                           </h2>
@@ -472,7 +472,7 @@ export const BlogsPage: React.FC<{
                           </span>
                         </div>
 
-                        <div className="flex items-center gap-2 text-[11.5px] text-[#66666E]">
+                        <div className="flex items-center justify-center md:justify-start gap-2 text-[11.5px] text-[#66666E]">
                           <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#d81159]" />
                           <span className="font-medium text-[#3F3F46]">{post.category}</span>
                           <span aria-hidden="true">·</span>
