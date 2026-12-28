@@ -195,11 +195,9 @@ export const ContactPage: React.FC<{
       if (!response.ok || !data.ok) {
         setError(
           data.error ||
-            'Could not send your inquiry right now. You can send it directly via email below.'
+            `Could not send your inquiry right now (response ${response.status}). You can send it directly via email below.`
         );
-        if (response.status === 503 || response.status >= 500) {
-          setShowMailtoFallback(true);
-        }
+        setShowMailtoFallback(true);
         return;
       }
 
