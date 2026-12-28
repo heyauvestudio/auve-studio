@@ -375,7 +375,7 @@ async function startServer() {
         ok: false,
         configured: false,
         error:
-          'Direct email sending is not connected yet. Add RESEND_API_KEY in Secrets, or send your inquiry via email below.',
+          'Direct email sending is not connected yet. Please send your inquiry via email below.',
       });
       return;
     }
