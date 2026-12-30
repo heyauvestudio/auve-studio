@@ -12,13 +12,15 @@ export const ServicesPage: React.FC<{
       title: 'Brand Identity Design',
       desc: 'Creating distinctive brand identities that communicate clearly and stand out visually.',
       type: 'brand' as const,
-      filename: 'auve-brand-identity-guide.pdf',
+      href: '/assets/aistudio/1__1__030f97a8.pdf',
+      filename: 'AUVE-Brand-Identity-Service-Guide-2027.pdf',
       align: 'left' as const,
     },
     {
       title: 'UI/UX Design',
       desc: 'Designing modern digital experiences for websites, apps, and digital products.',
       type: 'uiux' as const,
+      href: '/guides/auve-uiux-design-guide.pdf',
       filename: 'auve-uiux-design-guide.pdf',
       align: 'right' as const,
     },
@@ -26,6 +28,7 @@ export const ServicesPage: React.FC<{
       title: 'Social Media Management',
       desc: 'Crafting cohesive visual content that keeps your brand consistent, sharp, and unmistakable across feeds.',
       type: 'social' as const,
+      href: '/guides/auve-social-media-guide.pdf',
       filename: 'auve-social-media-guide.pdf',
       align: 'left' as const,
     },
@@ -232,8 +235,9 @@ export const ServicesPage: React.FC<{
                 </p>
                 <div className="pt-2 flex justify-center md:justify-start">
                   <a
-                    href={`/guides/${row.filename}`}
-                    download={row.filename}
+                    href={row.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-7 py-2.5 text-[13px] font-semibold text-white bg-[#d81159] hover:bg-[#b80d4b] rounded-full transition-colors whitespace-nowrap"
                   >
                     <Download className="w-4 h-4" />
