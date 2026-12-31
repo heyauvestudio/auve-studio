@@ -1,10 +1,10 @@
-import React, { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import React, { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Asterisk, ChevronLeft, ChevronRight, Mail, ShoppingBag, X } from 'lucide-react';
 import { CASE_STUDIES, HOME_FEATURED_IDS, TESTIMONIALS } from '../data/studioData';
 import type { RoutePage } from '../types';
 import { ProjectVisual } from '../components/StudioVisuals';
-import { MarqueeTicker, Reveal } from '../components/SharedUI';
+import { MarqueeTicker, ParallaxLayer, Reveal, TextReveal } from '../components/SharedUI';
 
 export const HomePage: React.FC<{
   onNavigate: (page: RoutePage) => void;
@@ -14,6 +14,15 @@ export const HomePage: React.FC<{
   const [testimonialIdx, setTestimonialIdx] = useState(0);
   const [testimonialPaused, setTestimonialPaused] = useState(false);
   const [heroMenuOpen, setHeroMenuOpen] = useState(false);
+  const heroRef = useRef<HTMLElement | null>(null);
+  const { scrollYProgress: heroProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+  const heroBgY = useTransform(heroProgress, [0, 1], ['0%', '16%']);
+  const heroBgScale = useTransform(heroProgress, [0, 1], [1.03, 1.1]);
+  const heroContentY = useTransform(heroProgress, [0, 1], ['0%', '12%']);
+  const heroContentOpacity = useTransform(heroProgress, [0, 0.85], [1, 0.25]);
 
   const heroNavItems: { label: string; page: RoutePage }[] = [
     { label: 'Home', page: 'home' },
@@ -66,13 +75,14 @@ export const HomePage: React.FC<{
   return (
     <div className="w-full bg-white text-[#111111]">
       {/* 01. Hero Section — Full-viewport edge-to-edge editorial hero with botanical background */}
-      <section className="w-full px-0 pt-0 pb-0">
+      <section ref={heroRef} className="w-full px-0 pt-0 pb-0">
         <div className="relative w-full min-h-[100svh] sm:min-h-[calc(100svh-44px)] overflow-hidden flex flex-col justify-between bg-[#2A161D]">
-          {/* Background Botanical Photography */}
-          <img
+          {/* Background Botanical Photography with scroll-linked parallax */}
+          <motion.img
             src="/assets/aistudio/image_1926c801.png"
             alt="Coral backlit botanical leaves backdrop"
-            className="absolute inset-0 w-full h-full object-cover object-[50%_44%] scale-[1.03] select-none pointer-events-none"
+            style={{ y: heroBgY, scale: heroBgScale }}
+            className="absolute inset-0 w-full h-full object-cover object-[50%_44%] will-change-transform select-none pointer-events-none"
           />
 
           {/* Soft directional scrim for crisp white typography readability */}
@@ -110,7 +120,7 @@ export const HomePage: React.FC<{
               <img
                 src="/assets/aistudio/Auve_Logo_white_532681ac.png"
                 alt="AUVÉ by Rabia"
-                className="h-10 sm:h-12 md:h-[54px] lg:h-[60px] xl:h-[72px] 2xl:h-[82px] w-auto object-contain drop-shadow-[0_2px_10px_rgba(0,0,0,0.3)]"
+                className="h-12 sm:h-14 md:h-[66px] lg:h-[76px] xl:h-[88px] 2xl:h-[100px] w-auto object-contain drop-shadow-[0_2px_10px_rgba(0,0,0,0.3)]"
               />
             </button>
 
@@ -137,9 +147,13 @@ export const HomePage: React.FC<{
 
           {/* Delicate Editorial Crosshair Frame over focal coral leaf (Desktop) */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.9, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            initial={{ opacity: 0, scale: 0.94 }}
+            animate={{ opacity: 1, scale: 1, y: [0, -7, 0] }}
+            transition={{
+              opacity: { duration: 0.9, delay: 0.25, ease: [0.16, 1, 0.3, 1] },
+              scale: { duration: 0.9, delay: 0.25, ease: [0.16, 1, 0.3, 1] },
+              y: { duration: 6.5, repeat: Infinity, ease: 'easeInOut' },
+            }}
             aria-hidden="true"
             className="hidden lg:block absolute right-[10%] xl:right-[11%] top-[30%] w-[21vw] h-[16vw] max-w-[380px] max-h-[290px] pointer-events-none z-10"
           >
@@ -161,7 +175,10 @@ export const HomePage: React.FC<{
           </motion.div>
 
           {/* Main Editorial Hero Content */}
-          <div className="relative z-20 px-6 sm:px-10 md:px-12 xl:px-16 2xl:px-20 pb-10 sm:pb-12 xl:pb-16 pt-12 flex flex-col justify-end">
+          <motion.div
+            style={{ y: heroContentY, opacity: heroContentOpacity }}
+            className="relative z-20 px-6 sm:px-10 md:px-12 xl:px-16 2xl:px-20 pb-10 sm:pb-12 xl:pb-16 pt-12 flex flex-col justify-end will-change-transform"
+          >
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -201,17 +218,29 @@ export const HomePage: React.FC<{
 
               {/* Hero Display Headline */}
               <h1 className="font-serif text-[clamp(2.45rem,8vw,79.08px)] md:text-[79.08px] max-w-[9.2em] mx-auto lg:mx-0 font-bold leading-[1.06] tracking-[-0.025em] text-white text-balance drop-shadow-[0_2px_18px_rgba(0,0,0,0.22)]">
-                Independent Creative Studio &amp; Product House
+                <TextReveal immediate delay={0.14}>
+                  Independent Creative Studio &amp; Product House
+                </TextReveal>
               </h1>
 
               {/* Subheadline */}
-              <p className="text-[18.77px] leading-[1.6] text-white/90 max-w-[29em] mx-auto lg:mx-0">
+              <motion.p
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.65, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                className="text-[18.77px] leading-[1.6] text-white/90 max-w-[29em] mx-auto lg:mx-0"
+              >
                 An independent creative studio by Rabia, exploring the intersection of thoughtful
                 design, original ideas, and digital products.
-              </p>
+              </motion.p>
 
               {/* Dual Pill CTAs echoing reference */}
-              <div className="pt-2 xl:pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-3 xl:gap-4">
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
+                className="pt-2 xl:pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-3 xl:gap-4"
+              >
                 <button
                   type="button"
                   onClick={() => onNavigate('portfolio')}
@@ -231,9 +260,9 @@ export const HomePage: React.FC<{
                   <span>Explore Products</span>
                   <ChevronRight className="w-4 h-4 xl:w-5 xl:h-5 transition-transform group-hover:translate-x-0.5" />
                 </button>
-              </div>
+              </motion.div>
             </motion.div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -264,7 +293,7 @@ export const HomePage: React.FC<{
                   <img
                     src="/assets/aistudio/Auve_Logo_89ace68b.png"
                     alt="AUVÉ by Rabia"
-                    className="h-11 w-auto object-contain"
+                    className="h-14 w-auto object-contain"
                   />
                   <button
                     type="button"
@@ -359,7 +388,7 @@ export const HomePage: React.FC<{
                 02 · About AUVE
               </p>
               <h2 className="font-serif text-[clamp(2.1rem,3.4vw,3rem)] font-bold leading-[1.14] tracking-[-0.02em] text-[#111111] text-balance">
-                A little introduction.
+                <TextReveal>A little introduction.</TextReveal>
               </h2>
               <div className="space-y-4 text-[15.5px] md:text-[16.5px] leading-[1.74] text-[#45454C] max-w-[660px] mx-auto lg:mx-0 pt-1">
                 <p>
@@ -394,13 +423,15 @@ export const HomePage: React.FC<{
       {/* 03. What AUVE creates — Full-width Pastel Floral Background with 3 Glass Cards */}
       <section className="w-full px-0 py-0">
         <div className="relative w-full overflow-hidden py-16 md:py-24 px-5 sm:px-8 md:px-12 lg:px-16 xl:px-20">
-          {/* Uploaded Floral Background (Image 1) */}
-          <img
-            src="/assets/aistudio/image_1a01e494.png"
-            alt=""
-            aria-hidden="true"
-            className="absolute inset-0 w-full h-full object-cover object-center scale-[1.03] select-none pointer-events-none"
-          />
+          {/* Uploaded Floral Background (Image 1) with gentle scroll parallax */}
+          <ParallaxLayer offset={28}>
+            <img
+              src="/assets/aistudio/image_1a01e494.png"
+              alt=""
+              aria-hidden="true"
+              className="w-full h-full object-cover object-center scale-[1.1] select-none"
+            />
+          </ParallaxLayer>
           {/* Soft milky wash so typography & cards remain super crisp */}
           <div
             aria-hidden="true"
@@ -413,7 +444,7 @@ export const HomePage: React.FC<{
                 03 · Services &amp; Capabilities
               </p>
               <h2 className="font-serif text-[clamp(2.1rem,3.4vw,3rem)] font-bold leading-[1.15] tracking-[-0.02em] text-[#111111] lg:whitespace-nowrap">
-                What AUVE creates.
+                <TextReveal>What AUVE creates.</TextReveal>
               </h2>
               <p className="text-[15.5px] md:text-[16.5px] leading-[1.68] text-[#2B2B31] pt-1 lg:whitespace-nowrap">
                 Thoughtful design across commissioned client work and original studio creations.
@@ -461,7 +492,7 @@ export const HomePage: React.FC<{
                 04 · Out of the sketchbook, into the world.
               </p>
               <h2 className="font-serif text-[clamp(2.1rem,3.4vw,3rem)] font-bold leading-[1.14] tracking-[-0.02em] text-[#111111] text-balance">
-                A little look at what I’ve been creating.
+                <TextReveal>A little look at what I’ve been creating.</TextReveal>
               </h2>
             </div>
             <p className="text-[15.5px] md:text-[16px] leading-[1.65] text-[#4E4E55] max-w-md">
@@ -527,13 +558,15 @@ export const HomePage: React.FC<{
       <section id="auve-shop" className="w-full px-0 py-0 scroll-mt-20">
         <Reveal>
           <div className="relative w-full bg-[#000000] text-white px-5 sm:px-8 md:px-12 lg:px-16 xl:px-20 py-16 md:py-24 overflow-hidden">
-            {/* Uploaded Ruffled Petals Artwork (Image 2) */}
-            <img
-              src="/assets/aistudio/image_32349f0e.png"
-              alt=""
-              aria-hidden="true"
-              className="absolute inset-0 w-full h-full object-cover object-[78%_50%] opacity-95 select-none pointer-events-none"
-            />
+            {/* Uploaded Ruffled Petals Artwork (Image 2) with scroll parallax */}
+            <ParallaxLayer offset={26}>
+              <img
+                src="/assets/aistudio/image_32349f0e.png"
+                alt=""
+                aria-hidden="true"
+                className="w-full h-full object-cover object-[78%_50%] scale-[1.12] opacity-95 select-none"
+              />
+            </ParallaxLayer>
             {/* Smooth horizontal dark fade for crisp copy readability */}
             <div
               aria-hidden="true"
@@ -550,7 +583,7 @@ export const HomePage: React.FC<{
                   05 · The AUVE Shop
                 </p>
                 <h2 className="font-serif text-[clamp(2.1rem,3.6vw,3.15rem)] font-bold leading-[1.12] tracking-[-0.02em] text-white text-balance">
-                  Good ideas deserve to exist beyond the screen.
+                  <TextReveal>Good ideas deserve to exist beyond the screen.</TextReveal>
                 </h2>
                 <p className="text-[15.5px] md:text-[16.5px] leading-[1.72] text-white/80 max-w-2xl mx-auto lg:mx-0">
                   A growing collection of digital products, creative resources, and thoughtfully made
@@ -599,7 +632,7 @@ export const HomePage: React.FC<{
               06 · Client Notes
             </p>
             <h2 className="font-serif text-[clamp(2.1rem,3.4vw,3rem)] font-bold leading-[1.15] tracking-[-0.02em] text-[#111111]">
-              A few words from lovely people.
+              <TextReveal>A few words from lovely people.</TextReveal>
             </h2>
             <p className="text-[15.5px] md:text-[16.5px] leading-[1.68] text-[#4E4E55] pt-1">
               The best part of creating something together? Hearing how it feels on the other side.
@@ -709,7 +742,7 @@ export const HomePage: React.FC<{
                     07 · Start a Conversation
                   </p>
                   <h2 className="font-serif text-[clamp(1.6rem,2.4vw,2.15rem)] font-bold leading-[1.1] tracking-[-0.025em] text-white text-balance">
-                    Have an idea? Let’s make something of it.
+                    <TextReveal>Have an idea? Let’s make something of it.</TextReveal>
                   </h2>
                   <p className="text-[13.5px] leading-[1.58] text-white/75 max-w-sm mx-auto lg:mx-0">
                     Maybe it’s a brand you’ve been dreaming about, a product you’ve been planning,

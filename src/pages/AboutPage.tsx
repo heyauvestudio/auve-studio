@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
-import { Reveal } from '../components/SharedUI';
+import { Reveal, TextReveal } from '../components/SharedUI';
 
 export const AboutPage: React.FC<{
   onOpenInquiry: (preset?: string) => void;
@@ -43,7 +43,7 @@ export const AboutPage: React.FC<{
           transition={{ duration: 0.55 }}
           className="font-serif text-[clamp(2.4rem,4.6vw,3.9rem)] font-bold leading-[1.09] tracking-[-0.025em] text-[#111111] mb-10 text-balance"
         >
-          A little more about AUVE.
+          <TextReveal immediate delay={0.08}>A little more about AUVE.</TextReveal>
         </motion.h1>
 
         {/* Hero Banner showcasing the uploaded AUVÉ logo over rotated burgundy petal backdrop */}
@@ -64,10 +64,13 @@ export const AboutPage: React.FC<{
             aria-hidden="true"
             className="absolute inset-0 bg-gradient-to-t from-black/40 via-[#3a0a1f]/25 to-black/30 pointer-events-none"
           />
-          <img
+          <motion.img
+            initial={{ opacity: 0, scale: 0.94 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.75, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
             src="/assets/aistudio/Auve_Logo_white_532681ac.png"
             alt="AUVÉ by Rabia"
-            className="relative z-10 w-full max-w-[300px] sm:max-w-[400px] h-auto object-contain drop-shadow-[0_6px_28px_rgba(0,0,0,0.45)]"
+            className="relative z-10 w-full max-w-[340px] sm:max-w-[460px] md:max-w-[500px] h-auto object-contain drop-shadow-[0_6px_28px_rgba(0,0,0,0.45)]"
           />
         </motion.div>
 

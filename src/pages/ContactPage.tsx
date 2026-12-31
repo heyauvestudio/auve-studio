@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, BookOpen, Check, Instagram, Loader2, Mail, Sparkles } from 'lucide-react';
 import type { RoutePage } from '../types';
-import { Reveal } from '../components/SharedUI';
+import { ParallaxLayer, Reveal, TextReveal } from '../components/SharedUI';
 
 const SERVICE_OPTIONS = [
   'Brand Identity Design',
@@ -258,17 +258,19 @@ export const ContactPage: React.FC<{
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           className="relative overflow-hidden rounded-[24px] sm:rounded-[30px] bg-[#0B0B0D] text-white px-7 sm:px-12 md:px-16 pt-16 sm:pt-20 pb-12 sm:pb-16 min-h-[220px] sm:min-h-[260px] flex flex-col justify-end"
         >
-          {/* Uploaded blue/peach floral backdrop rotated to fill wide banner */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 overflow-hidden [container-type:size] pointer-events-none"
-          >
-            <img
-              src="/assets/aistudio/image_b907a616.png"
-              alt=""
-              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[100cqh] h-[100cqw] max-w-none rotate-90 object-cover object-center"
-            />
-          </div>
+          {/* Uploaded blue/peach floral backdrop rotated to fill wide banner with scroll parallax */}
+          <ParallaxLayer offset={22}>
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 overflow-hidden [container-type:size] pointer-events-none"
+            >
+              <img
+                src="/assets/aistudio/image_b907a616.png"
+                alt=""
+                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[100cqh] h-[100cqw] scale-[1.12] max-w-none rotate-90 object-cover object-center"
+              />
+            </div>
+          </ParallaxLayer>
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/78 via-black/48 to-black/32"
@@ -280,7 +282,9 @@ export const ContactPage: React.FC<{
                 Project Inquiry
               </p>
               <h1 className="font-serif text-[clamp(2.4rem,4.6vw,3.9rem)] font-bold leading-[1.06] tracking-[-0.025em]">
-                Get In <span className="italic font-normal">Touch</span>
+                <TextReveal immediate delay={0.1}>
+                  Get In <span className="italic font-normal">Touch</span>
+                </TextReveal>
               </h1>
             </div>
             <p className="text-[15px] sm:text-[16px] text-white/75 max-w-md leading-[1.6]">
@@ -828,7 +832,9 @@ export const ContactPage: React.FC<{
         <Reveal>
           <div className="text-center max-w-2xl mx-auto mb-12 space-y-3.5">
             <h2 className="font-serif text-[clamp(1.95rem,3.2vw,2.85rem)] font-bold text-[#111111]">
-              Need More <span className="italic font-normal">Help?</span>
+              <TextReveal>
+                Need More <span className="italic font-normal">Help?</span>
+              </TextReveal>
             </h2>
             <p className="text-[15.5px] md:text-[16.5px] text-[#5B5B62]">
               Reach out anytime — I’m always happy to chat through a quick question or early idea.
@@ -909,16 +915,18 @@ export const ContactPage: React.FC<{
       <section className="w-full px-5 sm:px-8 md:px-12 lg:px-16 xl:px-20 pb-14">
         <Reveal>
           <div className="relative overflow-hidden rounded-[24px] sm:rounded-[30px] bg-[#0B0B0D] text-white p-8 sm:p-12 md:p-14 grid grid-cols-1 md:grid-cols-12 gap-8 items-end">
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 overflow-hidden [container-type:size] pointer-events-none"
-            >
-              <img
-                src="/assets/aistudio/image_b907a616.png"
-                alt=""
-                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[100cqh] h-[100cqw] max-w-none -rotate-90 object-cover object-center"
-              />
-            </div>
+            <ParallaxLayer offset={22}>
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 overflow-hidden [container-type:size] pointer-events-none"
+              >
+                <img
+                  src="/assets/aistudio/image_b907a616.png"
+                  alt=""
+                  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[100cqh] h-[100cqw] scale-[1.12] max-w-none -rotate-90 object-cover object-center"
+                />
+              </div>
+            </ParallaxLayer>
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/74 via-black/48 to-black/60"
@@ -929,7 +937,7 @@ export const ContactPage: React.FC<{
                 By Rabia · Independent Creative Studio
               </p>
               <div className="font-serif text-[clamp(3.6rem,9vw,7rem)] font-bold leading-[0.88] tracking-[-0.04em]">
-                AUVÉ.
+                <TextReveal>AUVÉ.</TextReveal>
               </div>
             </div>
             <div className="relative z-10 md:col-span-5 divide-y divide-white/25 text-[14px] font-medium">

@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import type { RoutePage } from '../types';
-import { Reveal } from '../components/SharedUI';
+import { ParallaxLayer, Reveal, TextReveal } from '../components/SharedUI';
 
 export const ShopPage: React.FC<{
   onNavigate: (page: RoutePage) => void;
@@ -41,16 +41,18 @@ export const ShopPage: React.FC<{
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           className="relative overflow-hidden rounded-[28px] bg-[#0C0C0E] text-white px-7 sm:px-12 md:px-16 py-20 md:py-28 text-center"
         >
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 overflow-hidden [container-type:size] pointer-events-none"
-          >
-            <img
-              src="/assets/aistudio/image_686d95c5.png"
-              alt=""
-              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[100cqh] h-[100cqw] max-w-none -rotate-90 object-cover object-center"
-            />
-          </div>
+          <ParallaxLayer offset={24}>
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 overflow-hidden [container-type:size] pointer-events-none"
+            >
+              <img
+                src="/assets/aistudio/image_686d95c5.png"
+                alt=""
+                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[100cqh] h-[100cqw] scale-[1.12] max-w-none -rotate-90 object-cover object-center"
+              />
+            </div>
+          </ParallaxLayer>
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/72 via-black/48 to-black/52"
@@ -67,7 +69,9 @@ export const ShopPage: React.FC<{
             </span>
 
             <h1 className="font-serif text-[clamp(2.4rem,4.8vw,4.1rem)] font-bold leading-[1.08] tracking-[-0.025em] text-balance">
-              Good ideas deserve to exist beyond the screen.
+              <TextReveal immediate delay={0.1}>
+                Good ideas deserve to exist beyond the screen.
+              </TextReveal>
             </h1>
 
             <p className="text-[16px] md:text-[18.5px] leading-[1.68] text-white/75 max-w-2xl mx-auto">
@@ -103,14 +107,14 @@ export const ShopPage: React.FC<{
             Taking Shape Now
           </p>
           <h2 className="font-serif text-[clamp(1.95rem,3.2vw,2.85rem)] font-bold leading-[1.15] tracking-[-0.02em] text-[#111111]">
-            What’s arriving first.
+            <TextReveal>What’s arriving first.</TextReveal>
           </h2>
         </Reveal>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
           {upcomingCategories.map((item, i) => (
-            <Reveal key={item.num} delay={i * 0.06}>
-              <div className="h-full rounded-2xl border border-black/10 bg-[#FAF8F5] p-8 flex flex-col justify-between items-center md:items-start text-center md:text-left space-y-6">
+            <Reveal key={item.num} delay={i * 0.08}>
+              <div className="h-full rounded-2xl border border-black/10 bg-[#FAF8F5] p-8 flex flex-col justify-between items-center md:items-start text-center md:text-left space-y-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#d81159]/35 hover:shadow-[0_18px_40px_-20px_rgba(17,17,17,0.16)]">
                 <span className="font-serif text-[28px] font-bold text-[#d81159] tabular-nums leading-none">
                   {item.num}
                 </span>

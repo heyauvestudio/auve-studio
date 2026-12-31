@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { CASE_STUDIES } from '../data/studioData';
 import { ProjectVisual } from '../components/StudioVisuals';
-import { CTASection, MarqueeTicker, Reveal } from '../components/SharedUI';
+import { CTASection, MarqueeTicker, Reveal, TextReveal } from '../components/SharedUI';
 
 export const PortfolioPage: React.FC<{
   onSelectProject: (id: string) => void;
@@ -37,11 +37,11 @@ export const PortfolioPage: React.FC<{
             className="lg:col-span-5 text-center lg:text-left"
           >
             <h1 className="font-serif text-[clamp(2.4rem,4.6vw,3.9rem)] font-bold leading-[1.12] tracking-[-0.025em] text-[#111111] text-balance">
-              Not just projects.
-              <br />
-              Carefully crafted
-              <br />
-              <span className="text-[#d81159]">brand identities.</span>
+              <TextReveal immediate delay={0.05}>Not just projects.</TextReveal>
+              <TextReveal immediate delay={0.14}>Carefully crafted</TextReveal>
+              <TextReveal immediate delay={0.23}>
+                <span className="text-[#d81159]">brand identities.</span>
+              </TextReveal>
             </h1>
           </motion.div>
 

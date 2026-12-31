@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
+import React, { useRef, useState } from 'react';
+import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Check, Compass, Instagram, Lightbulb, Menu, PenTool, Plus, Send, X } from 'lucide-react';
 import type { RoutePage } from '../types';
 
@@ -49,7 +49,7 @@ export const PageTransitionLoader: React.FC<{
           <img
             src="/assets/aistudio/Auve_Logo_89ace68b.png"
             alt="AUVÉ by Rabia"
-            className="h-20 sm:h-24 w-auto object-contain"
+            className="h-24 sm:h-28 w-auto object-contain"
           />
         </motion.div>
 
@@ -76,17 +76,68 @@ export const Reveal: React.FC<{
   delay?: number;
   className?: string;
   y?: number;
-}> = ({ children, delay = 0, className = '', y = 26 }) => (
+}> = ({ children, delay = 0, className = '', y = 30 }) => (
   <motion.div
-    initial={{ opacity: 0, y, scale: 0.985 }}
+    initial={{ opacity: 0, y, scale: 0.978 }}
     whileInView={{ opacity: 1, y: 0, scale: 1 }}
-    viewport={{ once: true, amount: 0.1 }}
-    transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}
+    viewport={{ once: true, amount: 0.08 }}
+    transition={{ duration: 0.72, delay, ease: [0.22, 1, 0.36, 1] }}
     className={className}
   >
     {children}
   </motion.div>
 );
+
+export const TextReveal: React.FC<{
+  children: React.ReactNode;
+  delay?: number;
+  className?: string;
+  immediate?: boolean;
+}> = ({ children, delay = 0, className = '', immediate = false }) => (
+  <span className={`block overflow-hidden ${className}`}>
+    {immediate ? (
+      <motion.span
+        className="block"
+        initial={{ y: '108%', opacity: 0 }}
+        animate={{ y: '0%', opacity: 1 }}
+        transition={{ duration: 0.72, delay, ease: [0.22, 1, 0.36, 1] }}
+      >
+        {children}
+      </motion.span>
+    ) : (
+      <motion.span
+        className="block"
+        initial={{ y: '108%', opacity: 0 }}
+        whileInView={{ y: '0%', opacity: 1 }}
+        viewport={{ once: true, amount: 0.12 }}
+        transition={{ duration: 0.72, delay, ease: [0.22, 1, 0.36, 1] }}
+      >
+        {children}
+      </motion.span>
+    )}
+  </span>
+);
+
+export const ParallaxLayer: React.FC<{
+  children: React.ReactNode;
+  className?: string;
+  offset?: number;
+}> = ({ children, className = '', offset = 36 }) => {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start end', 'end start'],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], [-offset, offset]);
+
+  return (
+    <div ref={ref} className={`absolute inset-0 overflow-hidden pointer-events-none ${className}`}>
+      <motion.div style={{ y }} className="w-full h-full will-change-transform">
+        {children}
+      </motion.div>
+    </div>
+  );
+};
 
 export const BackBar: React.FC<{
   label: string;
@@ -131,7 +182,7 @@ export const Header: React.FC<{
 
   return (
     <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-black/[0.08]">
-      <div className="w-full px-5 sm:px-8 md:px-12 lg:px-16 xl:px-20 h-[76px] flex items-center justify-between gap-8">
+      <div className="w-full px-5 sm:px-8 md:px-12 lg:px-16 xl:px-20 h-[84px] flex items-center justify-between gap-8">
         {/* Zone 1: Uploaded AUVÉ black logo on light header */}
         <button
           type="button"
@@ -145,7 +196,7 @@ export const Header: React.FC<{
           <img
             src="/assets/aistudio/Auve_Logo_89ace68b.png"
             alt="AUVÉ by Rabia"
-            className="h-12 sm:h-14 w-auto object-contain"
+            className="h-14 sm:h-16 md:h-[68px] w-auto object-contain"
           />
         </button>
 
@@ -419,9 +470,15 @@ export const Footer: React.FC<{
       <div className="relative z-10 w-full px-5 sm:px-8 md:px-12 lg:px-16 xl:px-20 pt-8 sm:pt-9 pb-5">
         <div className="flex flex-col md:flex-row items-center md:items-start justify-between gap-7 md:gap-10 text-center md:text-left">
           {/* Left: Tagline + Contact */}
-          <div className="space-y-3.5 flex flex-col items-center md:items-start">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            className="space-y-3.5 flex flex-col items-center md:items-start"
+          >
             <h2 className="font-serif text-[clamp(1.45rem,2.4vw,2rem)] font-bold leading-[1.1] tracking-[-0.025em] text-white max-w-[300px]">
-              Thoughtful design that grows your brand.
+              <TextReveal>Thoughtful design that grows your brand.</TextReveal>
             </h2>
             <div className="space-y-0.5">
               <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/70">
@@ -434,10 +491,16 @@ export const Footer: React.FC<{
                 heyauvestudio@gmail.com
               </a>
             </div>
-          </div>
+          </motion.div>
 
           {/* Right: Navigation Pills + Socials */}
-          <div className="flex flex-col items-center md:items-end gap-4">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-col items-center md:items-end gap-4"
+          >
             <div className="flex flex-col items-center md:items-end gap-2">
               <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/70">
                 Navigation
@@ -464,7 +527,7 @@ export const Footer: React.FC<{
                     key={item.label}
                     type="button"
                     onClick={item.action}
-                    className="px-4 py-1.5 rounded-full border border-white/35 text-[12px] font-medium text-white hover:bg-white hover:text-[#111111] hover:border-white transition-colors whitespace-nowrap"
+                    className="px-4 py-1.5 rounded-full border border-white/35 text-[12px] font-medium text-white hover:bg-white hover:text-[#111111] hover:border-white transition-all hover:-translate-y-0.5 whitespace-nowrap"
                   >
                     {item.label}
                   </button>
@@ -481,7 +544,7 @@ export const Footer: React.FC<{
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="AUVÉ on Instagram"
-                className="w-8 h-8 rounded-full bg-white text-[#111111] hover:bg-[#d81159] hover:text-white flex items-center justify-center transition-colors"
+                className="w-8 h-8 rounded-full bg-white text-[#111111] hover:bg-[#d81159] hover:text-white flex items-center justify-center transition-all hover:-translate-y-0.5"
               >
                 <Instagram className="w-3.5 h-3.5" />
               </a>
@@ -490,27 +553,33 @@ export const Footer: React.FC<{
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="AUVÉ on Behance"
-                className="w-8 h-8 rounded-full bg-white text-[#111111] hover:bg-[#d81159] hover:text-white flex items-center justify-center text-[10.5px] font-bold tracking-tight transition-colors"
+                className="w-8 h-8 rounded-full bg-white text-[#111111] hover:bg-[#d81159] hover:text-white flex items-center justify-center text-[10.5px] font-bold tracking-tight transition-all hover:-translate-y-0.5"
               >
                 Bē
               </a>
             </div>
-          </div>
+          </motion.div>
         </div>
 
-        {/* Slim Bottom Bar: Logo + Copyright */}
-        <div className="mt-6 pt-4 border-t border-white/20 flex flex-col sm:flex-row items-center justify-between gap-3">
+        {/* Slim Bottom Bar: Larger Logo + Copyright */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-6 pt-4 border-t border-white/20 flex flex-col sm:flex-row items-center justify-between gap-3"
+        >
           <div className="flex items-center gap-4">
             <button
               type="button"
               onClick={() => onNavigate('home')}
               aria-label="AUVE Home"
-              className="inline-flex items-center focus:outline-none transition-transform hover:scale-[1.03]"
+              className="inline-flex items-center focus:outline-none transition-transform hover:scale-[1.04]"
             >
               <img
                 src="/assets/aistudio/Auve_Logo_white_532681ac.png"
                 alt="AUVÉ by Rabia"
-                className="h-11 sm:h-12 w-auto object-contain"
+                className="h-14 sm:h-16 w-auto object-contain"
               />
             </button>
             <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/80">
@@ -520,7 +589,7 @@ export const Footer: React.FC<{
           <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/80">
             Independent Studio · By Rabia
           </p>
-        </div>
+        </motion.div>
       </div>
     </footer>
   );

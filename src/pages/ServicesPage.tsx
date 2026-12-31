@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, Download } from 'lucide-react';
-import { CTASection, ProcessHorizontal, Reveal } from '../components/SharedUI';
+import { CTASection, ParallaxLayer, ProcessHorizontal, Reveal, TextReveal } from '../components/SharedUI';
 
 export const ServicesPage: React.FC<{
   onOpenInquiry: (preset?: string) => void;
@@ -112,28 +112,28 @@ export const ServicesPage: React.FC<{
                   transition={{ duration: 0.55, delay: 0.06 }}
                   className="font-serif text-[clamp(2.55rem,4.7vw,4.35rem)] font-bold leading-[1.06] tracking-[-0.03em] text-[#111111]"
                 >
-                  Thoughtful
-                  <br />
-                  Design for
-                  <br />
-                  <span className="inline-flex items-center flex-wrap gap-x-3 gap-y-2 align-middle">
-                    <span>Modern Brands</span>
-                    <span className="inline-flex items-center -space-x-2 align-middle">
-                      <img
-                        src="/assets/aistudio/WhatsApp_Image_2026-04-27_at_10.42.37_PM_e270826e.jpeg"
-                        alt="Rabia, founder of AUVÉ"
-                        className="w-10 h-10 md:w-11 md:h-11 rounded-full object-cover object-top border-2 border-white shadow-sm"
-                      />
-                      <button
-                        type="button"
-                        onClick={() => onOpenInquiry()}
-                        aria-label="Start a project with AUVÉ"
-                        className="w-10 h-10 md:w-11 md:h-11 rounded-full bg-[#F3F3F5] hover:bg-[#d81159] hover:text-white text-[#111111] border-2 border-white flex items-center justify-center shadow-sm transition-colors"
-                      >
-                        <ArrowDownRight className="w-4 h-4" />
-                      </button>
+                  <TextReveal immediate delay={0.08}>Thoughtful</TextReveal>
+                  <TextReveal immediate delay={0.16}>Design for</TextReveal>
+                  <TextReveal immediate delay={0.24}>
+                    <span className="inline-flex items-center flex-wrap gap-x-3 gap-y-2 align-middle">
+                      <span>Modern Brands</span>
+                      <span className="inline-flex items-center -space-x-2 align-middle">
+                        <img
+                          src="/assets/aistudio/WhatsApp_Image_2026-04-27_at_10.42.37_PM_e270826e.jpeg"
+                          alt="Rabia, founder of AUVÉ"
+                          className="w-10 h-10 md:w-11 md:h-11 rounded-full object-cover object-top border-2 border-white shadow-sm"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => onOpenInquiry()}
+                          aria-label="Start a project with AUVÉ"
+                          className="w-10 h-10 md:w-11 md:h-11 rounded-full bg-[#F3F3F5] hover:bg-[#d81159] hover:text-white text-[#111111] border-2 border-white flex items-center justify-center shadow-sm transition-colors"
+                        >
+                          <ArrowDownRight className="w-4 h-4" />
+                        </button>
+                      </span>
                     </span>
-                  </span>
+                  </TextReveal>
                 </motion.h1>
 
                 {/* Hairline divider + Intro Copy + CTA + Scroll circle */}
@@ -235,7 +235,11 @@ export const ServicesPage: React.FC<{
 
               {/* Top-Right Translucent Glass Card */}
               <div className="relative z-10 flex justify-end">
-                <div className="w-full max-w-[235px] rounded-2xl bg-white/28 backdrop-blur-md border border-white/45 p-4 text-white shadow-[0_14px_32px_-16px_rgba(17,17,17,0.3)] space-y-3.5">
+                <motion.div
+                  animate={{ y: [0, -6, 0] }}
+                  transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+                  className="w-full max-w-[235px] rounded-2xl bg-white/28 backdrop-blur-md border border-white/45 p-4 text-white shadow-[0_14px_32px_-16px_rgba(17,17,17,0.3)] space-y-3.5"
+                >
                   <div className="flex items-center gap-1.5" aria-hidden="true">
                     <span className="w-1.5 h-1.5 rounded-full bg-white" />
                     <span className="w-1.5 h-1.5 rounded-full bg-white/55" />
@@ -263,7 +267,7 @@ export const ServicesPage: React.FC<{
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
-                </div>
+                </motion.div>
               </div>
 
               {/* Bottom Stats Overlay on Right Visual */}
@@ -358,26 +362,28 @@ export const ServicesPage: React.FC<{
               <div
                 className={`md:col-span-6 ${row.align === 'right' ? 'md:order-2' : 'md:order-1'}`}
               >
-                <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-black/[0.06] bg-[#0B0A0F] shadow-[0_20px_50px_-24px_rgba(17,17,17,0.28)]">
-                  {row.backdropMode === 'rotated' ? (
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-0 overflow-hidden [container-type:size] pointer-events-none"
-                    >
+                <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-black/[0.06] bg-[#0B0A0F] shadow-[0_20px_50px_-24px_rgba(17,17,17,0.28)] group">
+                  <ParallaxLayer offset={18}>
+                    {row.backdropMode === 'rotated' ? (
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 overflow-hidden [container-type:size] pointer-events-none"
+                      >
+                        <img
+                          src={row.backdrop}
+                          alt=""
+                          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[100cqh] h-[100cqw] scale-[1.12] max-w-none rotate-90 object-cover object-center transition-transform duration-700 group-hover:scale-[1.16]"
+                        />
+                      </div>
+                    ) : (
                       <img
                         src={row.backdrop}
                         alt=""
-                        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[100cqh] h-[100cqw] max-w-none rotate-90 object-cover object-center"
+                        aria-hidden="true"
+                        className="w-full h-full object-cover object-[50%_46%] scale-[1.1] transition-transform duration-700 group-hover:scale-[1.14]"
                       />
-                    </div>
-                  ) : (
-                    <img
-                      src={row.backdrop}
-                      alt=""
-                      aria-hidden="true"
-                      className="absolute inset-0 w-full h-full object-cover object-[50%_46%] pointer-events-none"
-                    />
-                  )}
+                    )}
+                  </ParallaxLayer>
                   <div
                     aria-hidden="true"
                     className="absolute inset-0 bg-gradient-to-t from-black/58 via-black/10 to-transparent pointer-events-none"
@@ -400,7 +406,7 @@ export const ServicesPage: React.FC<{
                 }`}
               >
                 <h2 className="font-serif text-[clamp(1.95rem,3.2vw,2.85rem)] font-bold tracking-[-0.02em] leading-[1.15] text-[#111111]">
-                  {row.title}
+                  <TextReveal>{row.title}</TextReveal>
                 </h2>
                 <p className="text-[15.5px] md:text-[16.5px] leading-[1.7] text-[#4B4B52] max-w-lg mx-auto md:mx-0">
                   {row.desc}
@@ -429,7 +435,7 @@ export const ServicesPage: React.FC<{
       >
         <Reveal className="text-center max-w-2xl mx-auto mb-12 space-y-3.5">
           <h2 className="font-serif text-[clamp(1.95rem,3.2vw,2.85rem)] font-bold tracking-[-0.02em] text-[#111111]">
-            Design Retainers
+            <TextReveal>Design Retainers</TextReveal>
           </h2>
           <p className="text-[15.5px] md:text-[16.5px] leading-[1.68] text-[#4B4B52]">
             Ongoing creative support, tailored to the kind of work your brand needs.
