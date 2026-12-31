@@ -34,8 +34,8 @@ export const ServicesPage: React.FC<{
       desc: 'Designing modern digital experiences for websites, apps, and digital products.',
       backdrop: '/assets/aistudio/image_c92d9f0a.png',
       backdropMode: 'rotated' as const,
-      href: '/guides/auve-uiux-design-guide.pdf',
-      filename: 'auve-uiux-design-guide.pdf',
+      href: '/assets/aistudio/auve-ui-ux-design_a7d2bb5e.pdf',
+      filename: 'AUVE-UI-UX-Design-Service-Guide.pdf',
       align: 'right' as const,
     },
     {
