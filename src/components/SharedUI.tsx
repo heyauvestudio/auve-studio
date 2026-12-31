@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
-import { ArrowLeft, ArrowRight, Check, Compass, Lightbulb, Menu, PenTool, Plus, Send, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Compass, Instagram, Lightbulb, Menu, PenTool, Plus, Send, X } from 'lucide-react';
 import type { RoutePage } from '../types';
 
 export const MARQUEE_PHRASE =
@@ -92,7 +92,7 @@ export const BackBar: React.FC<{
   label: string;
   onBack: () => void;
 }> = ({ label, onBack }) => (
-  <div className="w-full max-w-[1280px] mx-auto px-5 md:px-10 pt-5 pb-1">
+  <div className="w-full px-5 sm:px-8 md:px-12 lg:px-16 xl:px-20 pt-6 pb-1">
     <button
       type="button"
       onClick={onBack}
@@ -131,7 +131,7 @@ export const Header: React.FC<{
 
   return (
     <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-black/[0.08]">
-      <div className="max-w-[1280px] mx-auto px-5 md:px-10 h-[74px] flex items-center justify-between gap-8">
+      <div className="w-full px-5 sm:px-8 md:px-12 lg:px-16 xl:px-20 h-[76px] flex items-center justify-between gap-8">
         {/* Zone 1: Uploaded AUVÉ black logo on light header */}
         <button
           type="button"
@@ -161,7 +161,7 @@ export const Header: React.FC<{
                 key={item.page}
                 type="button"
                 onClick={() => onNavigate(item.page)}
-                className={`relative text-[14px] font-medium transition-colors whitespace-nowrap shrink-0 ${
+                className={`relative text-[14.5px] font-medium transition-colors whitespace-nowrap shrink-0 ${
                   active ? 'text-[#d81159]' : 'text-[#111111] hover:text-[#d81159]'
                 }`}
               >
@@ -183,7 +183,7 @@ export const Header: React.FC<{
           <button
             type="button"
             onClick={() => onOpenInquiry()}
-            className={`hidden sm:inline-flex items-center justify-center px-6 py-2.5 text-[13px] font-semibold text-white rounded-full transition-colors whitespace-nowrap shrink-0 active:scale-[0.98] ${
+            className={`hidden sm:inline-flex items-center justify-center px-7 py-2.5 text-[13.5px] font-semibold text-white rounded-full transition-colors whitespace-nowrap shrink-0 active:scale-[0.98] ${
               currentPage === 'contact'
                 ? 'bg-[#111111] ring-2 ring-[#d81159]/40'
                 : 'bg-[#d81159] hover:bg-[#b80d4b]'
@@ -275,18 +275,28 @@ export const CTASection: React.FC<{
   buttonLabel: string;
   onAction: () => void;
   variant?: 'card' | 'centered' | 'band';
-}> = ({ title, subtitle, buttonLabel, onAction, variant = 'card' }) => {
+  backdropImage?: string;
+  backdropClassName?: string;
+}> = ({
+  title,
+  subtitle,
+  buttonLabel,
+  onAction,
+  variant = 'card',
+  backdropImage,
+  backdropClassName,
+}) => {
   if (variant === 'centered') {
     return (
-      <section className="max-w-[1200px] mx-auto px-5 md:px-10 py-16 md:py-20 text-center">
+      <section className="w-full px-5 sm:px-8 md:px-12 lg:px-16 xl:px-20 py-16 md:py-22 text-center">
         <Reveal>
-          <p className="text-[16px] md:text-[18px] font-semibold text-[#111111] mb-6 text-balance">
+          <p className="font-serif text-[clamp(1.35rem,2.4vw,1.9rem)] font-bold text-[#111111] mb-6 text-balance">
             {title}
           </p>
           <button
             type="button"
             onClick={onAction}
-            className="inline-flex items-center justify-center px-8 py-3 text-[13px] font-semibold text-white bg-[#d81159] hover:bg-[#b80d4b] rounded-md transition-all hover:shadow-lg hover:shadow-[#d81159]/25 active:scale-[0.98] whitespace-nowrap"
+            className="inline-flex items-center justify-center px-8 py-3 text-[13.5px] font-semibold text-white bg-[#d81159] hover:bg-[#b80d4b] rounded-full transition-all hover:shadow-lg hover:shadow-[#d81159]/25 active:scale-[0.98] whitespace-nowrap"
           >
             {buttonLabel}
           </button>
@@ -297,13 +307,13 @@ export const CTASection: React.FC<{
 
   if (variant === 'band') {
     return (
-      <section className="w-full bg-[#ECECEE] py-14 md:py-16 text-center px-5">
+      <section className="w-full bg-[#F5F4F2] py-14 md:py-18 text-center px-5 sm:px-8 md:px-12">
         <Reveal>
-          <p className="text-[17px] md:text-[19px] font-semibold text-[#111111] mb-5">{title}</p>
+          <p className="font-serif text-[clamp(1.35rem,2.4vw,1.9rem)] font-bold text-[#111111] mb-5">{title}</p>
           <button
             type="button"
             onClick={onAction}
-            className="inline-flex items-center justify-center px-8 py-3 text-[13px] font-semibold text-white bg-[#d81159] hover:bg-[#b80d4b] rounded-md transition-colors whitespace-nowrap"
+            className="inline-flex items-center justify-center px-8 py-3 text-[13.5px] font-semibold text-white bg-[#d81159] hover:bg-[#b80d4b] rounded-full transition-colors whitespace-nowrap"
           >
             {buttonLabel}
           </button>
@@ -312,40 +322,84 @@ export const CTASection: React.FC<{
     );
   }
 
+  const hasBackdrop = Boolean(backdropImage);
+
   return (
-    <section className="max-w-[1200px] mx-auto px-5 md:px-10 py-14 md:py-20">
+    <section className="w-full px-5 sm:px-8 md:px-12 lg:px-16 xl:px-20 py-14 md:py-20">
       <Reveal>
-        <div className="bg-[#ECECEE] rounded-2xl p-8 md:p-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-          <div className="md:col-span-6 space-y-4 text-center md:text-left">
-            <h2 className="text-[clamp(1.75rem,3vw,2.25rem)] font-medium tracking-[-0.02em] leading-[1.15] text-[#111111] text-balance">
+        <div
+          className={`relative overflow-hidden rounded-[28px] p-8 md:p-12 lg:p-14 grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center ${
+            hasBackdrop ? 'bg-[#140B12] text-white' : 'bg-[#F2F1EF]'
+          }`}
+        >
+          {hasBackdrop && (
+            <>
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 overflow-hidden [container-type:size] pointer-events-none"
+              >
+                <img
+                  src={backdropImage}
+                  alt=""
+                  className={
+                    backdropClassName ||
+                    'absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[100cqh] h-[100cqw] max-w-none -rotate-90 object-cover object-center'
+                  }
+                />
+              </div>
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-r from-black/68 via-black/44 to-black/24 pointer-events-none"
+              />
+            </>
+          )}
+
+          <div className="relative z-10 md:col-span-6 space-y-4 text-center md:text-left">
+            <h2
+              className={`font-serif text-[clamp(1.95rem,3.2vw,2.75rem)] font-bold tracking-[-0.02em] leading-[1.15] text-balance ${
+                hasBackdrop ? 'text-white' : 'text-[#111111]'
+              }`}
+            >
               {title}
             </h2>
-            <p className="text-[15px] text-[#4B4B52] max-w-md mx-auto md:mx-0">{subtitle}</p>
+            <p
+              className={`text-[15.5px] md:text-[16.5px] max-w-lg mx-auto md:mx-0 leading-[1.68] ${
+                hasBackdrop ? 'text-white/88' : 'text-[#4B4B52]'
+              }`}
+            >
+              {subtitle}
+            </p>
             <div className="pt-2 flex justify-center md:justify-start">
               <button
                 type="button"
                 onClick={onAction}
-                className="inline-flex items-center gap-2 px-7 py-3 text-[13px] font-semibold text-white bg-[#d81159] hover:bg-[#b80d4b] rounded-md transition-all hover:shadow-lg hover:shadow-[#d81159]/25 active:scale-[0.98] whitespace-nowrap"
+                className="inline-flex items-center gap-2 px-8 py-3 text-[13.5px] font-semibold text-white bg-[#d81159] hover:bg-[#b80d4b] rounded-full transition-all hover:shadow-lg hover:shadow-[#d81159]/30 active:scale-[0.98] whitespace-nowrap"
               >
                 {buttonLabel}
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
           </div>
-          <div className="md:col-span-6">
-            <div className="bg-white rounded-xl p-8 md:p-10 min-h-[210px] flex flex-col justify-between border border-black/[0.04]">
+          <div className="relative z-10 md:col-span-6">
+            <div
+              className={`rounded-2xl p-8 md:p-10 min-h-[220px] flex flex-col justify-between ${
+                hasBackdrop
+                  ? 'bg-white/94 backdrop-blur-md border border-white/60 shadow-2xl shadow-black/20'
+                  : 'bg-white border border-black/[0.05]'
+              }`}
+            >
               <div className="flex items-center justify-between text-[12px] text-[#666]">
                 <span>AUVÉ Studio</span>
-                <span className="font-mono">2026 Availability</span>
+                <span className="font-mono">2027 Availability</span>
               </div>
               <div className="my-6">
-                <p className="font-serif italic text-[24px] md:text-[28px] leading-[1.2] text-[#111111]">
+                <p className="font-serif italic text-[24px] md:text-[28px] leading-[1.25] text-[#111111]">
                   “Every strong brand starts with one clear conversation.”
                 </p>
               </div>
-              <div className="flex items-center justify-between text-[12px] text-[#555] border-t border-black/10 pt-3">
+              <div className="flex items-center justify-between text-[12.5px] text-[#555] border-t border-black/10 pt-3">
                 <span>Direct with Rabia</span>
-                <span className="text-[#d81159] font-medium">Open for April 2026</span>
+                <span className="text-[#d81159] font-semibold">Open for Jan 2027</span>
               </div>
             </div>
           </div>
@@ -359,116 +413,118 @@ export const Footer: React.FC<{
   onNavigate: (page: RoutePage) => void;
   onOpenInquiry: () => void;
   onExploreProducts?: () => void;
-}> = ({ onNavigate, onOpenInquiry, onExploreProducts }) => (
-  <footer className="w-full bg-[#0C0C0E] text-white">
-    <div className="max-w-[1200px] mx-auto px-5 md:px-10 pt-14 md:pt-16 pb-10">
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-center md:items-start pb-12 border-b border-white/10 text-center md:text-left">
-        <div className="md:col-span-6 space-y-4 flex flex-col items-center md:items-start">
-          <button
-            type="button"
-            onClick={() => onNavigate('home')}
-            className="inline-flex items-center focus:outline-none transition-transform hover:scale-[1.02]"
-            aria-label="AUVE Home"
-          >
-            <img
-              src="/assets/aistudio/Auve_Logo_white_532681ac.png"
-              alt="AUVÉ by Rabia"
-              className="h-20 sm:h-24 w-auto object-contain md:-ml-3"
-            />
-          </button>
-          <p className="text-[13px] text-white/80 font-medium">AUVE — By Rabia</p>
-          <p className="text-[14px] leading-[1.65] text-white/65 max-w-sm">
-            An independent creative studio and product house making room for good ideas,
-            thoughtful design, and original creations.
+}> = ({ onNavigate, onExploreProducts }) => {
+  return (
+    <footer className="w-full bg-[#0B0B0D] text-white relative overflow-hidden">
+      <div className="relative z-10 w-full px-5 sm:px-8 md:px-12 lg:px-16 xl:px-20 pt-8 sm:pt-9 pb-5">
+        <div className="flex flex-col md:flex-row items-center md:items-start justify-between gap-7 md:gap-10 text-center md:text-left">
+          {/* Left: Tagline + Contact */}
+          <div className="space-y-3.5 flex flex-col items-center md:items-start">
+            <h2 className="font-serif text-[clamp(1.45rem,2.4vw,2rem)] font-bold leading-[1.1] tracking-[-0.025em] text-white max-w-[300px]">
+              Thoughtful design that grows your brand.
+            </h2>
+            <div className="space-y-0.5">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/70">
+                Contact
+              </p>
+              <a
+                href="mailto:heyauvestudio@gmail.com"
+                className="block text-[14.5px] font-semibold text-white hover:text-white/80 underline-offset-4 hover:underline transition-colors break-all"
+              >
+                heyauvestudio@gmail.com
+              </a>
+            </div>
+          </div>
+
+          {/* Right: Navigation Pills + Socials */}
+          <div className="flex flex-col items-center md:items-end gap-4">
+            <div className="flex flex-col items-center md:items-end gap-2">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/70">
+                Navigation
+              </span>
+              <div className="flex flex-wrap justify-center md:justify-end gap-1.5">
+                {[
+                  { label: 'Home', action: () => onNavigate('home') },
+                  { label: 'Portfolio', action: () => onNavigate('portfolio') },
+                  { label: 'Services', action: () => onNavigate('services') },
+                  { label: 'Blogs', action: () => onNavigate('blogs') },
+                  { label: 'About AUVE', action: () => onNavigate('about') },
+                  {
+                    label: 'Shop',
+                    action: () => {
+                      if (onExploreProducts) {
+                        onExploreProducts();
+                      } else {
+                        onNavigate('shop');
+                      }
+                    },
+                  },
+                ].map((item) => (
+                  <button
+                    key={item.label}
+                    type="button"
+                    onClick={item.action}
+                    className="px-4 py-1.5 rounded-full border border-white/35 text-[12px] font-medium text-white hover:bg-white hover:text-[#111111] hover:border-white transition-colors whitespace-nowrap"
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2.5">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/60">
+                Follow Us
+              </span>
+              <a
+                href="https://www.instagram.com/auve_studio/?hl=en"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="AUVÉ on Instagram"
+                className="w-8 h-8 rounded-full bg-white text-[#111111] hover:bg-[#d81159] hover:text-white flex items-center justify-center transition-colors"
+              >
+                <Instagram className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href="https://www.behance.net/auvestudiobyrabia"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="AUVÉ on Behance"
+                className="w-8 h-8 rounded-full bg-white text-[#111111] hover:bg-[#d81159] hover:text-white flex items-center justify-center text-[10.5px] font-bold tracking-tight transition-colors"
+              >
+                Bē
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Slim Bottom Bar: Logo + Copyright */}
+        <div className="mt-6 pt-4 border-t border-white/20 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="flex items-center gap-4">
+            <button
+              type="button"
+              onClick={() => onNavigate('home')}
+              aria-label="AUVE Home"
+              className="inline-flex items-center focus:outline-none transition-transform hover:scale-[1.03]"
+            >
+              <img
+                src="/assets/aistudio/Auve_Logo_white_532681ac.png"
+                alt="AUVÉ by Rabia"
+                className="h-11 sm:h-12 w-auto object-contain"
+              />
+            </button>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/80">
+              © 2026 AUVÉ. All rights reserved.
+            </p>
+          </div>
+          <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/80">
+            Independent Studio · By Rabia
           </p>
         </div>
-
-        <div className="md:col-span-6 md:justify-self-end grid grid-cols-2 gap-12 sm:gap-20 text-[14px]">
-          <div className="flex flex-col gap-3 items-center md:items-start">
-            <span className="text-[11px] uppercase tracking-[0.2em] text-white/45 mb-1 font-semibold">
-              Work
-            </span>
-            <button
-              type="button"
-              onClick={() => onNavigate('portfolio')}
-              className="text-white/85 hover:text-[#d81159] transition-colors"
-            >
-              Portfolio
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('services')}
-              className="text-white/85 hover:text-[#d81159] transition-colors"
-            >
-              Services
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                if (onExploreProducts) {
-                  onExploreProducts();
-                } else {
-                  onNavigate('home');
-                }
-              }}
-              className="text-white/85 hover:text-[#d81159] transition-colors"
-            >
-              Products
-            </button>
-          </div>
-          <div className="flex flex-col gap-3 items-center md:items-start">
-            <span className="text-[11px] uppercase tracking-[0.2em] text-white/45 mb-1 font-semibold">
-              Explore
-            </span>
-            <button
-              type="button"
-              onClick={() => onNavigate('blogs')}
-              className="text-white/85 hover:text-[#d81159] transition-colors"
-            >
-              BLOGS
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('about')}
-              className="text-white/85 hover:text-[#d81159] transition-colors"
-            >
-              About AUVE
-            </button>
-            <button
-              type="button"
-              onClick={onOpenInquiry}
-              className="text-white/85 hover:text-[#d81159] transition-colors"
-            >
-              Contact
-            </button>
-          </div>
-        </div>
       </div>
-
-      <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-[12px] text-white/55">
-        <p>© 2026 AUVÉ. All rights reserved.</p>
-        <div className="flex items-center gap-6">
-          <a
-            href="https://www.behance.net/auvestudiobyrabia"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-white transition-colors"
-          >
-            Behance
-          </a>
-          <a
-            href="https://www.instagram.com/auve_studio/?hl=en"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-white transition-colors"
-          >
-            Instagram
-          </a>
-        </div>
-      </div>
-    </div>
-  </footer>
-);
+    </footer>
+  );
+};
 
 export const FaqAccordion: React.FC<{
   items: { question: string; answer: string }[];
@@ -561,18 +617,18 @@ export const ProcessHorizontal: React.FC<{ onAction?: () => void }> = ({ onActio
   ];
 
   return (
-    <section className="max-w-[1200px] mx-auto px-5 md:px-10 py-16 md:py-24">
+    <section className="w-full px-5 sm:px-8 md:px-12 lg:px-16 xl:px-20 py-16 md:py-24">
       <Reveal>
-        <div className="rounded-[28px] bg-white border border-black/[0.06] shadow-[0_24px_70px_-36px_rgba(17,17,17,0.14)] px-6 sm:px-10 lg:px-12 py-14 md:py-18 overflow-hidden">
+        <div className="rounded-[28px] bg-white border border-black/[0.06] shadow-[0_24px_70px_-36px_rgba(17,17,17,0.14)] px-6 sm:px-10 lg:px-14 py-14 md:py-18 overflow-hidden">
           {/* Header block echoing reference image */}
-          <div className="text-center max-w-xl mx-auto mb-12 lg:mb-10 space-y-4">
-            <span className="inline-flex items-center px-4 py-1 rounded-full border border-[#d81159]/50 text-[#d81159] text-[11px] font-semibold tracking-[0.04em]">
+          <div className="text-center max-w-2xl mx-auto mb-12 lg:mb-10 space-y-4">
+            <span className="inline-flex items-center px-4 py-1 rounded-full border border-[#d81159]/50 text-[#d81159] text-[12px] font-semibold tracking-[0.04em]">
               How It Works
             </span>
-            <h2 className="font-serif text-[clamp(1.85rem,3.4vw,2.65rem)] font-bold leading-[1.15] tracking-[-0.02em] text-[#111111] text-balance">
+            <h2 className="font-serif text-[clamp(1.95rem,3.2vw,2.85rem)] font-bold leading-[1.15] tracking-[-0.02em] text-[#111111] text-balance">
               Our simple 4-step process
             </h2>
-            <p className="text-[14.5px] md:text-[15px] leading-[1.65] text-[#55555C] max-w-md mx-auto">
+            <p className="text-[15.5px] md:text-[16.5px] leading-[1.68] text-[#55555C] max-w-xl mx-auto">
               No complicated process, no surprises. Here is exactly what happens when we start
               working together.
             </p>
@@ -581,7 +637,7 @@ export const ProcessHorizontal: React.FC<{ onAction?: () => void }> = ({ onActio
                 <button
                   type="button"
                   onClick={onAction}
-                  className="inline-flex items-center justify-center px-7 py-2.5 rounded-full bg-[#d81159] hover:bg-[#b80d4b] text-white text-[13px] font-semibold shadow-lg shadow-[#d81159]/25 transition-all active:scale-[0.98] whitespace-nowrap"
+                  className="inline-flex items-center justify-center px-8 py-3 rounded-full bg-[#d81159] hover:bg-[#b80d4b] text-white text-[13.5px] font-semibold shadow-lg shadow-[#d81159]/25 transition-all active:scale-[0.98] whitespace-nowrap"
                 >
                   Start a Project
                 </button>

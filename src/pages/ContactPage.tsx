@@ -251,37 +251,39 @@ export const ContactPage: React.FC<{
   return (
     <div className="w-full bg-white text-[#111111]">
       {/* Top Dark Sculpted Hero Banner echoing reference */}
-      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 md:px-10 pt-4 sm:pt-6">
+      <section className="w-full px-5 sm:px-8 md:px-12 lg:px-16 xl:px-20 pt-5 sm:pt-7">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="relative overflow-hidden rounded-[24px] sm:rounded-[30px] bg-[#0B0B0D] text-white px-7 sm:px-12 md:px-16 pt-16 sm:pt-20 pb-12 sm:pb-16 min-h-[210px] sm:min-h-[250px] flex flex-col justify-end"
+          className="relative overflow-hidden rounded-[24px] sm:rounded-[30px] bg-[#0B0B0D] text-white px-7 sm:px-12 md:px-16 pt-16 sm:pt-20 pb-12 sm:pb-16 min-h-[220px] sm:min-h-[260px] flex flex-col justify-end"
         >
-          {/* Subtle sculptural sheen echoing reference dark hero */}
+          {/* Uploaded blue/peach floral backdrop rotated to fill wide banner */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-24 -top-28 w-[420px] h-[420px] rounded-full opacity-35 blur-2xl"
-            style={{
-              background:
-                'radial-gradient(circle at 35% 35%, rgba(255,255,255,0.42), rgba(216,17,89,0.22) 45%, transparent 72%)',
-            }}
-          />
+            className="absolute inset-0 overflow-hidden [container-type:size] pointer-events-none"
+          >
+            <img
+              src="/assets/aistudio/image_b907a616.png"
+              alt=""
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[100cqh] h-[100cqw] max-w-none rotate-90 object-cover object-center"
+            />
+          </div>
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute right-[12%] -bottom-16 w-[220px] h-[280px] rotate-12 bg-gradient-to-tr from-white/0 via-white/[0.08] to-white/0 blur-sm"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/78 via-black/48 to-black/32"
           />
 
           <div className="relative z-10 flex flex-col sm:flex-row items-center sm:items-end justify-between gap-4 text-center sm:text-left">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#ff6699] mb-3">
+              <p className="text-[11.5px] sm:text-[12px] font-semibold uppercase tracking-[0.24em] text-[#ff6699] mb-3">
                 Project Inquiry
               </p>
-              <h1 className="font-serif text-[clamp(2.25rem,4.8vw,3.75rem)] font-bold leading-[1.06] tracking-[-0.025em]">
+              <h1 className="font-serif text-[clamp(2.4rem,4.6vw,3.9rem)] font-bold leading-[1.06] tracking-[-0.025em]">
                 Get In <span className="italic font-normal">Touch</span>
               </h1>
             </div>
-            <p className="text-[14px] sm:text-[15px] text-white/75 max-w-sm leading-[1.6]">
+            <p className="text-[15px] sm:text-[16px] text-white/75 max-w-md leading-[1.6]">
               Now welcoming select brand identity, UI/UX, and social media projects for 2027.
             </p>
           </div>
@@ -289,7 +291,7 @@ export const ContactPage: React.FC<{
       </section>
 
       {/* Main Split Form Section on Soft Warm Surface echoing reference */}
-      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 md:px-10 mt-6">
+      <section className="w-full px-5 sm:px-8 md:px-12 lg:px-16 xl:px-20 mt-6">
         <div className="rounded-[28px] bg-[#FAF8F5] border border-black/[0.05] px-6 sm:px-10 md:px-14 lg:px-16 py-14 md:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             {/* Left Intro Column */}
@@ -822,13 +824,13 @@ export const ContactPage: React.FC<{
       </section>
 
       {/* Need More Help? 3-Card Row echoing reference */}
-      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 md:px-10 py-16 md:py-24">
+      <section className="w-full px-5 sm:px-8 md:px-12 lg:px-16 xl:px-20 py-16 md:py-24">
         <Reveal>
-          <div className="text-center max-w-xl mx-auto mb-12 space-y-3">
-            <h2 className="font-serif text-[clamp(2rem,3.4vw,2.75rem)] font-bold text-[#111111]">
+          <div className="text-center max-w-2xl mx-auto mb-12 space-y-3.5">
+            <h2 className="font-serif text-[clamp(1.95rem,3.2vw,2.85rem)] font-bold text-[#111111]">
               Need More <span className="italic font-normal">Help?</span>
             </h2>
-            <p className="text-[14.5px] text-[#5B5B62]">
+            <p className="text-[15.5px] md:text-[16.5px] text-[#5B5B62]">
               Reach out anytime — I’m always happy to chat through a quick question or early idea.
             </p>
           </div>
@@ -903,11 +905,26 @@ export const ContactPage: React.FC<{
         </Reveal>
       </section>
 
-      {/* Bold Pink Signature Slab echoing reference bottom block */}
-      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 md:px-10 pb-14">
+      {/* Bold Signature Slab above Footer with rotated floral artwork */}
+      <section className="w-full px-5 sm:px-8 md:px-12 lg:px-16 xl:px-20 pb-14">
         <Reveal>
-          <div className="rounded-[24px] sm:rounded-[30px] bg-[#d81159] text-white p-8 sm:p-12 md:p-14 grid grid-cols-1 md:grid-cols-12 gap-8 items-end">
-            <div className="md:col-span-7">
+          <div className="relative overflow-hidden rounded-[24px] sm:rounded-[30px] bg-[#0B0B0D] text-white p-8 sm:p-12 md:p-14 grid grid-cols-1 md:grid-cols-12 gap-8 items-end">
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 overflow-hidden [container-type:size] pointer-events-none"
+            >
+              <img
+                src="/assets/aistudio/image_b907a616.png"
+                alt=""
+                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[100cqh] h-[100cqw] max-w-none -rotate-90 object-cover object-center"
+              />
+            </div>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/74 via-black/48 to-black/60"
+            />
+
+            <div className="relative z-10 md:col-span-7">
               <p className="text-[11px] uppercase tracking-[0.26em] text-white/80 font-semibold mb-3">
                 By Rabia · Independent Creative Studio
               </p>
@@ -915,7 +932,7 @@ export const ContactPage: React.FC<{
                 AUVÉ.
               </div>
             </div>
-            <div className="md:col-span-5 divide-y divide-white/25 text-[14px] font-medium">
+            <div className="relative z-10 md:col-span-5 divide-y divide-white/25 text-[14px] font-medium">
               {[
                 { label: 'Portfolio', action: () => onNavigate('portfolio') },
                 { label: 'Services', action: () => onNavigate('services') },
@@ -926,7 +943,7 @@ export const ContactPage: React.FC<{
                   key={link.label}
                   type="button"
                   onClick={link.action}
-                  className="w-full py-3.5 flex items-center justify-between text-white hover:text-white/75 transition-colors"
+                  className="w-full py-3.5 flex items-center justify-between text-white hover:text-[#ff70a0] transition-colors"
                 >
                   <span>{link.label}</span>
                   <ArrowUpRight className="w-4 h-4" />

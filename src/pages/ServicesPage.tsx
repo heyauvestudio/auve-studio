@@ -1,37 +1,62 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Download, Layers, PenTool } from 'lucide-react';
-import { ProjectVisual, ServiceVisual } from '../components/StudioVisuals';
+import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, Download } from 'lucide-react';
 import { CTASection, ProcessHorizontal, Reveal } from '../components/SharedUI';
 
 export const ServicesPage: React.FC<{
   onOpenInquiry: (preset?: string) => void;
 }> = ({ onOpenInquiry }) => {
+  const scrollToSection = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   const serviceRows = [
     {
+      num: '01',
+      label: 'Brand Identity',
+      id: 'service-brand',
       title: 'Brand Identity Design',
       desc: 'Creating distinctive brand identities that communicate clearly and stand out visually.',
-      type: 'brand' as const,
+      backdrop: '/assets/aistudio/image_8bd8821a.png',
+      backdropMode: 'center' as const,
       href: '/assets/aistudio/1__1__030f97a8.pdf',
       filename: 'AUVE-Brand-Identity-Service-Guide-2027.pdf',
       align: 'left' as const,
     },
     {
+      num: '02',
+      label: 'UI/UX Design',
+      id: 'service-uiux',
       title: 'UI/UX Design',
       desc: 'Designing modern digital experiences for websites, apps, and digital products.',
-      type: 'uiux' as const,
+      backdrop: '/assets/aistudio/image_c92d9f0a.png',
+      backdropMode: 'rotated' as const,
       href: '/guides/auve-uiux-design-guide.pdf',
       filename: 'auve-uiux-design-guide.pdf',
       align: 'right' as const,
     },
     {
+      num: '03',
+      label: 'Social Media',
+      id: 'service-social',
       title: 'Social Media Management',
       desc: 'Crafting cohesive visual content that keeps your brand consistent, sharp, and unmistakable across feeds.',
-      type: 'social' as const,
+      backdrop: '/assets/aistudio/image_61df7066.png',
+      backdropMode: 'center' as const,
       href: '/guides/auve-social-media-guide.pdf',
       filename: 'auve-social-media-guide.pdf',
       align: 'left' as const,
     },
+  ];
+
+  const capabilityChips = [
+    { label: 'Brand Identity', target: 'service-brand' },
+    { label: 'UI/UX Design', target: 'service-uiux' },
+    { label: 'Social Media', target: 'service-social' },
+    { label: 'Retainers', target: 'design-retainers' },
   ];
 
   const retainers = [
@@ -60,177 +85,324 @@ export const ServicesPage: React.FC<{
 
   return (
     <div className="w-full bg-white text-[#111111]">
-      {/* Hero Section styled directly after the shared reference image */}
-      <section className="relative w-full overflow-hidden pt-12 md:pt-16 pb-16 md:pb-24">
-        {/* Subtle geometric isometric linework backdrop */}
-        <svg
-          aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 w-full h-[80%] pointer-events-none opacity-[0.45]"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <defs>
-            <pattern
-              id="auve-iso-grid"
-              width="160"
-              height="140"
-              patternUnits="userSpaceOnUse"
-            >
-              <path
-                d="M80 0 L160 40 L160 100 L80 140 L0 100 L0 40 Z"
-                fill="none"
-                stroke="#EAEAEF"
-                strokeWidth="1.2"
-              />
-              <path
-                d="M80 0 L80 140 M0 40 L80 80 L160 40"
-                fill="none"
-                stroke="#F2F2F5"
-                strokeWidth="1"
-              />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#auve-iso-grid)" />
-        </svg>
+      {/* Split-Screen Editorial Hero inspired by uploaded reference layout */}
+      <section className="relative w-full overflow-hidden bg-white pt-6 md:pt-8 pb-10 md:pb-16">
+        <div className="w-full px-5 sm:px-8 md:px-12 lg:px-16 xl:px-20">
+          <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0 items-stretch min-h-[540px] lg:min-h-[620px]">
+            {/* Left Clean White Editorial Panel */}
+            <div className="lg:col-span-6 flex flex-col justify-between bg-white lg:pr-12 xl:pr-16 py-6 md:py-10 lg:py-12 relative z-10">
+              <div className="space-y-6 md:space-y-7">
+                {/* Eyebrow line + text */}
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.45 }}
+                  className="flex items-center gap-4"
+                >
+                  <span className="h-[2px] w-10 bg-[#111111] shrink-0" aria-hidden="true" />
+                  <span className="text-[12.5px] font-medium tracking-[0.02em] text-[#4E4E55]">
+                    AUVÉ Creative Services
+                  </span>
+                </motion.div>
 
-        <div className="relative z-10 max-w-[1200px] mx-auto px-5 md:px-10">
-          {/* Top Centered Heading + Breadcrumb */}
-          <div className="text-center mb-10 md:mb-14">
-            <motion.h1
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55 }}
-              className="font-serif text-[clamp(2.5rem,5.4vw,4.25rem)] font-bold tracking-[-0.03em] leading-[1.08] lowercase text-[#111111]"
-            >
-              services
-            </motion.h1>
-            <div className="mt-2.5 flex items-center justify-center gap-1.5 text-[12px] text-[#7A7A82]">
-              <span>Home</span>
-              <span aria-hidden="true">→</span>
-              <span className="font-semibold text-[#111111]">Services</span>
-            </div>
-          </div>
+                {/* Oversized editorial headline + inline circular avatar & arrow button */}
+                <motion.h1
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.55, delay: 0.06 }}
+                  className="font-serif text-[clamp(2.55rem,4.7vw,4.35rem)] font-bold leading-[1.06] tracking-[-0.03em] text-[#111111]"
+                >
+                  Thoughtful
+                  <br />
+                  Design for
+                  <br />
+                  <span className="inline-flex items-center flex-wrap gap-x-3 gap-y-2 align-middle">
+                    <span>Modern Brands</span>
+                    <span className="inline-flex items-center -space-x-2 align-middle">
+                      <img
+                        src="/assets/aistudio/WhatsApp_Image_2026-04-27_at_10.42.37_PM_e270826e.jpeg"
+                        alt="Rabia, founder of AUVÉ"
+                        className="w-10 h-10 md:w-11 md:h-11 rounded-full object-cover object-top border-2 border-white shadow-sm"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => onOpenInquiry()}
+                        aria-label="Start a project with AUVÉ"
+                        className="w-10 h-10 md:w-11 md:h-11 rounded-full bg-[#F3F3F5] hover:bg-[#d81159] hover:text-white text-[#111111] border-2 border-white flex items-center justify-center shadow-sm transition-colors"
+                      >
+                        <ArrowDownRight className="w-4 h-4" />
+                      </button>
+                    </span>
+                  </span>
+                </motion.h1>
 
-          {/* Focal Centerpiece Layout echoing reference image */}
-          <div className="relative max-w-[1060px] mx-auto">
-            {/* Left Floating Stat Counter (Desktop) */}
-            <motion.div
-              initial={{ opacity: 0, x: -16 }}
-              animate={{ opacity: 1, x: 0, y: [0, -7, 0] }}
-              transition={{
-                opacity: { duration: 0.65, delay: 0.15 },
-                x: { duration: 0.65, delay: 0.15 },
-                y: { duration: 6.2, repeat: Infinity, ease: 'easeInOut' },
-              }}
-              className="hidden lg:flex flex-col items-center text-center absolute left-2 top-1/2 -translate-y-1/2 z-20"
-            >
-              <div className="w-12 h-12 rounded-xl bg-[#111111] text-white flex items-center justify-center shadow-md mb-3">
-                <PenTool className="w-5 h-5" />
+                {/* Hairline divider + Intro Copy + CTA + Scroll circle */}
+                <motion.div
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.55, delay: 0.14 }}
+                  className="pt-5 border-t border-black/[0.08] flex flex-col sm:flex-row sm:items-end justify-between gap-6"
+                >
+                  <div className="space-y-5 max-w-[380px]">
+                    <p className="text-[13.5px] md:text-[14.5px] leading-[1.65] text-[#55555C]">
+                      From building a brand’s visual identity to designing digital experiences, we
+                      bring ideas together through strategy, creativity, and sharp attention to
+                      detail.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => scrollToSection('services-list')}
+                      className="inline-flex items-center justify-center px-7 py-3 rounded-full bg-[#d81159] hover:bg-[#b80d4b] text-white text-[12px] font-semibold uppercase tracking-[0.1em] transition-all hover:shadow-lg hover:shadow-[#d81159]/25 active:scale-[0.98] whitespace-nowrap"
+                    >
+                      Explore Services
+                    </button>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection('services-list')}
+                    aria-label="Scroll to services"
+                    className="w-[68px] h-[68px] shrink-0 rounded-full border border-black/10 hover:border-[#d81159]/40 bg-white flex flex-col items-center justify-center gap-0.5 text-[#111111] hover:text-[#d81159] transition-colors shadow-[0_8px_24px_-12px_rgba(17,17,17,0.16)]"
+                  >
+                    <span className="text-[10.5px] font-medium">Scroll</span>
+                    <ArrowDown className="w-3.5 h-3.5" />
+                  </button>
+                </motion.div>
               </div>
-              <div className="font-serif text-[38px] font-bold leading-none text-[#111111] tabular-nums">
-                40+
-              </div>
-              <div className="mt-1.5 text-[12px] text-[#5B5B62] font-medium">
-                Brand &amp; UI Concepts
-              </div>
-            </motion.div>
 
-            {/* Upper-Left Small Floating Thumbnail (Desktop) */}
-            <motion.div
-              animate={{ y: [0, -12, 0], rotate: [-2, 2, -2] }}
-              transition={{ duration: 5.4, repeat: Infinity, ease: 'easeInOut' }}
-              className="hidden md:block absolute left-[12%] lg:left-[18%] top-8 w-[88px] h-[88px] rounded-2xl overflow-hidden shadow-lg border-2 border-white bg-[#ECECEE] z-20"
-            >
-              <ProjectVisual theme="soleva" variant="compact" />
-            </motion.div>
-
-            {/* Upper-Right Black Icon Square (Desktop) */}
-            <motion.div
-              animate={{ y: [0, 10, 0], rotate: [2, -2, 2] }}
-              transition={{ duration: 5.8, repeat: Infinity, ease: 'easeInOut', delay: 0.3 }}
-              className="hidden lg:flex absolute right-[13%] top-4 w-14 h-14 rounded-2xl bg-[#111111] text-white items-center justify-center shadow-xl z-20"
-            >
-              <Layers className="w-6 h-6" />
-            </motion.div>
-
-            {/* Mid-Right Floating Info Card (Desktop) */}
-            <motion.div
-              initial={{ opacity: 0, x: 16 }}
-              animate={{ opacity: 1, x: 0, y: [0, -10, 0] }}
-              transition={{
-                opacity: { duration: 0.65, delay: 0.2 },
-                x: { duration: 0.65, delay: 0.2 },
-                y: { duration: 6.4, repeat: Infinity, ease: 'easeInOut', delay: 0.5 },
-              }}
-              className="hidden lg:flex items-center gap-3.5 absolute right-0 top-[46%] -translate-y-1/2 max-w-[245px] bg-white/95 backdrop-blur-xs rounded-2xl p-3 shadow-[0_16px_40px_-14px_rgba(17,17,17,0.16)] border border-black/[0.06] z-20"
-            >
-              <div className="w-16 h-16 shrink-0 rounded-xl overflow-hidden bg-[#EFE7E3]">
-                <img
-                  src="/assets/aistudio/Carousel_12_6b74723b.jpg"
-                  alt="Almost Valentine lifestyle apparel graphic"
-                  className="w-full h-full object-cover object-[50%_28%]"
-                />
-              </div>
-              <p className="text-[12.5px] leading-[1.4] font-medium text-[#111111]">
-                A little bit of everything, thoughtfully designed.
-              </p>
-            </motion.div>
-
-            {/* Central Rounded Visual Showcase + Overlapping Black Pill Bar */}
-            <div className="relative max-w-[440px] mx-auto">
+              {/* Bottom Core Capabilities Pill Tags */}
               <motion.div
-                initial={{ opacity: 0, y: 20, scale: 0.98 }}
-                animate={{ opacity: 1, y: [0, -9, 0], scale: 1 }}
-                transition={{
-                  opacity: { duration: 0.7, ease: [0.16, 1, 0.3, 1] },
-                  scale: { duration: 0.7, ease: [0.16, 1, 0.3, 1] },
-                  y: { duration: 6.8, repeat: Infinity, ease: 'easeInOut' },
-                }}
-                className="w-full aspect-[4/3.9] rounded-[28px] overflow-hidden shadow-[0_24px_60px_-20px_rgba(17,17,17,0.18)] border border-black/[0.06] bg-[#EFE8DF]"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.2 }}
+                className="pt-10 lg:pt-14 space-y-3.5 lg:max-w-[245px] xl:max-w-[300px]"
               >
-                <ProjectVisual theme="ambers" variant="card" />
+                <p className="font-serif text-[20px] font-bold tracking-[-0.015em] text-[#111111]">
+                  Core capabilities
+                </p>
+                <div className="flex flex-wrap items-center gap-2">
+                  {capabilityChips.map((chip) => (
+                    <button
+                      key={chip.label}
+                      type="button"
+                      onClick={() => scrollToSection(chip.target)}
+                      className="px-4 py-1.5 rounded-full border border-black/10 hover:border-[#d81159] hover:text-[#d81159] bg-white text-[12px] font-medium text-[#3A3A40] transition-colors whitespace-nowrap"
+                    >
+                      {chip.label}
+                    </button>
+                  ))}
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection('services-list')}
+                    aria-label="Browse all services"
+                    className="w-8 h-8 rounded-full border border-black/10 hover:border-[#d81159] hover:bg-[#d81159] hover:text-white flex items-center justify-center text-[#111111] transition-colors"
+                  >
+                    <ArrowDownRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
               </motion.div>
             </div>
 
-            {/* Bottom Description */}
-            <div className="max-w-[540px] mx-auto mt-10 space-y-4 px-2 sm:px-0 text-center md:text-left">
-              <p className="font-serif text-[16px] sm:text-[17px] leading-[1.45] text-[#111111]">
-                A little bit of everything, thoughtfully designed. Good ideas deserve thoughtful
-                design.
-              </p>
-              <p className="text-[14px] sm:text-[14.5px] leading-[1.7] text-[#4E4E55]">
-                From building a brand’s visual identity to designing digital experiences, I bring
-                ideas together through strategy, creativity and a little attention to the details
-                that make all the difference.
-              </p>
-            </div>
+            {/* Right Soft Pastel + Fluted Glass Artwork Panel */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.985 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-6 relative min-h-[420px] sm:min-h-[480px] lg:min-h-full rounded-[28px] overflow-hidden bg-[#E5E8EC] flex flex-col justify-between p-6 sm:p-8 lg:p-10"
+            >
+              {/* Soft abstract pastel backdrop echoing Image 1 */}
+              <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
+                <div className="absolute inset-0 bg-gradient-to-br from-[#EAECEF] via-[#E4E7EE] to-[#DDE2E7]" />
+                <img
+                  src="/assets/aistudio/image_1a01e494.png"
+                  alt=""
+                  className="absolute inset-0 w-full h-full object-cover object-center opacity-80 mix-blend-normal"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/38 via-transparent to-white/25" />
+                {/* Soft pastel orbs behind the glass */}
+                <div className="absolute -top-12 -right-10 w-64 h-64 rounded-full bg-[#FF78B4]/55 blur-3xl" />
+                <div className="absolute bottom-8 left-[22%] w-56 h-56 rounded-full bg-[#A88BFF]/45 blur-3xl" />
+                <div className="absolute bottom-0 right-[12%] w-48 h-48 rounded-full bg-[#FF9A4D]/55 blur-3xl" />
+                {/* Iconic vertical fluted glass refraction pane */}
+                <div
+                  className="hidden sm:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[56%] h-[68%] rounded-full backdrop-blur-[5px] border border-white/25"
+                  style={{
+                    backgroundImage:
+                      'repeating-linear-gradient(90deg, rgba(255,255,255,0.28) 0px, rgba(255,255,255,0.06) 4px, rgba(20,16,32,0.12) 8px, rgba(255,255,255,0.18) 11px)',
+                  }}
+                />
+              </div>
+
+              {/* Top-Right Translucent Glass Card */}
+              <div className="relative z-10 flex justify-end">
+                <div className="w-full max-w-[235px] rounded-2xl bg-white/28 backdrop-blur-md border border-white/45 p-4 text-white shadow-[0_14px_32px_-16px_rgba(17,17,17,0.3)] space-y-3.5">
+                  <div className="flex items-center gap-1.5" aria-hidden="true">
+                    <span className="w-1.5 h-1.5 rounded-full bg-white" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-white/55" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
+                  </div>
+                  <p className="text-[12.5px] leading-[1.45] font-medium text-white drop-shadow-xs">
+                    Good ideas deserve thoughtful, unmistakable design.
+                  </p>
+                  <div className="flex items-center gap-2">
+                    <img
+                      src="/assets/aistudio/WhatsApp_Image_2026-04-27_at_10.42.37_PM_e270826e.jpeg"
+                      alt="Rabia"
+                      className="w-6 h-6 rounded-full object-cover object-top border border-white/70"
+                    />
+                    <span className="text-[11px] font-medium text-white/95">@auve_studio</span>
+                  </div>
+                  <div className="pt-1 flex items-center justify-between border-t border-white/25">
+                    <span className="text-[11.5px] font-medium text-white/95">Book a call</span>
+                    <button
+                      type="button"
+                      onClick={() => onOpenInquiry()}
+                      aria-label="Book a consultation call"
+                      className="w-8 h-8 rounded-full bg-white text-[#111111] hover:bg-[#d81159] hover:text-white flex items-center justify-center transition-colors shadow-xs"
+                    >
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Bottom Stats Overlay on Right Visual */}
+              <div className="relative z-10 lg:pl-[175px] xl:pl-[185px] pt-12 space-y-3 text-white">
+                <p className="text-[11.5px] leading-[1.45] text-white/90 max-w-[250px] drop-shadow-xs">
+                  Independent creative studio delivering brand, web, and social systems with care.
+                </p>
+                <div className="flex flex-wrap items-end gap-x-6 gap-y-4">
+                  <div className="flex items-end gap-2.5">
+                    <span className="font-serif text-[22px] sm:text-[25px] font-bold leading-none drop-shadow-xs">
+                      Brand
+                      <br />
+                      Concepts
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => scrollToSection('services-list')}
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white text-[#111111] text-[12px] font-semibold hover:bg-[#d81159] hover:text-white transition-colors shadow-sm"
+                    >
+                      <span>40+</span>
+                      <ArrowUpRight className="w-3 h-3" />
+                    </button>
+                  </div>
+                  <div className="flex items-end gap-2.5">
+                    <span className="font-serif text-[22px] sm:text-[25px] font-bold leading-none drop-shadow-xs">
+                      Client
+                      <br />
+                      Projects
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => scrollToSection('design-retainers')}
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white text-[#111111] text-[12px] font-semibold hover:bg-[#d81159] hover:text-white transition-colors shadow-sm"
+                    >
+                      <span>15+</span>
+                      <ArrowUpRight className="w-3 h-3" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Floating White Bridge Card spanning left → right (echoing Image 1) */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.24 }}
+              className="lg:absolute lg:bottom-8 lg:left-[28%] xl:left-[29%] lg:w-[345px] xl:w-[390px] z-20 rounded-2xl bg-white p-3.5 sm:p-4 shadow-[0_22px_50px_-18px_rgba(17,17,17,0.18)] border border-black/[0.06] flex items-center gap-4"
+            >
+              <div className="w-[88px] h-[88px] sm:w-[98px] sm:h-[98px] shrink-0 rounded-xl overflow-hidden bg-[#141118]">
+                <img
+                  src="/assets/aistudio/image_8bd8821a.png"
+                  alt="AUVÉ design studio preview"
+                  className="w-full h-full object-cover object-[50%_46%]"
+                />
+              </div>
+              <div className="flex-1 min-w-0 space-y-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="font-serif text-[15px] sm:text-[16px] font-bold text-[#111111] leading-snug truncate">
+                    A little bit of everything
+                  </h2>
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection('services-list')}
+                    aria-label="Explore service guides"
+                    className="w-7 h-7 shrink-0 rounded-full border border-black/10 hover:border-[#d81159] hover:bg-[#d81159] hover:text-white flex items-center justify-center text-[#111111] transition-colors"
+                  >
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+                <p className="text-[12px] leading-[1.55] text-[#55555C]">
+                  Brand identity, UI/UX design, and social direction built thoughtfully from
+                  concept to launch.
+                </p>
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Alternating Service Rows */}
+      {/* Alternating Service Rows with uploaded artwork backdrops */}
       <section
         id="services-list"
-        className="max-w-[1100px] mx-auto px-5 md:px-10 py-14 md:py-20 space-y-16 md:space-y-20"
+        className="w-full px-5 sm:px-8 md:px-12 lg:px-16 xl:px-20 py-14 md:py-20 space-y-18 md:space-y-24"
       >
         {serviceRows.map((row) => (
           <Reveal key={row.title}>
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
+            <div
+              id={row.id}
+              className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 lg:gap-16 items-center scroll-mt-24"
+            >
               <div
                 className={`md:col-span-6 ${row.align === 'right' ? 'md:order-2' : 'md:order-1'}`}
               >
-                <div className="aspect-[4/3] rounded-2xl overflow-hidden border border-black/[0.06]">
-                  <ServiceVisual type={row.type} />
+                <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-black/[0.06] bg-[#0B0A0F] shadow-[0_20px_50px_-24px_rgba(17,17,17,0.28)]">
+                  {row.backdropMode === 'rotated' ? (
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 overflow-hidden [container-type:size] pointer-events-none"
+                    >
+                      <img
+                        src={row.backdrop}
+                        alt=""
+                        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[100cqh] h-[100cqw] max-w-none rotate-90 object-cover object-center"
+                      />
+                    </div>
+                  ) : (
+                    <img
+                      src={row.backdrop}
+                      alt=""
+                      aria-hidden="true"
+                      className="absolute inset-0 w-full h-full object-cover object-[50%_46%] pointer-events-none"
+                    />
+                  )}
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-black/58 via-black/10 to-transparent pointer-events-none"
+                  />
+                  <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between text-white">
+                    <div>
+                      <span className="block font-mono text-[11px] uppercase tracking-[0.22em] text-white/75 mb-1">
+                        {row.num} · AUVÉ Service
+                      </span>
+                      <span className="font-serif text-[20px] sm:text-[22px] font-bold leading-tight drop-shadow-xs">
+                        {row.label}
+                      </span>
+                    </div>
+                  </div>
                 </div>
               </div>
               <div
-                className={`md:col-span-6 space-y-4 text-center md:text-left ${
+                className={`md:col-span-6 space-y-5 text-center md:text-left ${
                   row.align === 'right' ? 'md:order-1' : 'md:order-2'
                 }`}
               >
-                <h2 className="font-serif text-[clamp(1.65rem,2.8vw,2.15rem)] font-bold tracking-[-0.02em] text-[#111111]">
+                <h2 className="font-serif text-[clamp(1.95rem,3.2vw,2.85rem)] font-bold tracking-[-0.02em] leading-[1.15] text-[#111111]">
                   {row.title}
                 </h2>
-                <p className="text-[15px] leading-[1.68] text-[#4B4B52] max-w-md mx-auto md:mx-0">
+                <p className="text-[15.5px] md:text-[16.5px] leading-[1.7] text-[#4B4B52] max-w-lg mx-auto md:mx-0">
                   {row.desc}
                 </p>
                 <div className="pt-2 flex justify-center md:justify-start">
@@ -238,7 +410,7 @@ export const ServicesPage: React.FC<{
                     href={row.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-7 py-2.5 text-[13px] font-semibold text-white bg-[#d81159] hover:bg-[#b80d4b] rounded-full transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-2 px-8 py-3 text-[13.5px] font-semibold text-white bg-[#d81159] hover:bg-[#b80d4b] rounded-full transition-colors whitespace-nowrap"
                   >
                     <Download className="w-4 h-4" />
                     <span>Download Service Guide</span>
@@ -251,12 +423,15 @@ export const ServicesPage: React.FC<{
       </section>
 
       {/* Design Retainers */}
-      <section className="max-w-[1160px] mx-auto px-5 md:px-10 py-16 md:py-20">
-        <Reveal className="text-center max-w-2xl mx-auto mb-12 space-y-3">
-          <h2 className="font-serif text-[clamp(1.85rem,3vw,2.45rem)] font-bold tracking-[-0.02em] text-[#111111]">
+      <section
+        id="design-retainers"
+        className="w-full px-5 sm:px-8 md:px-12 lg:px-16 xl:px-20 py-16 md:py-22 scroll-mt-24"
+      >
+        <Reveal className="text-center max-w-2xl mx-auto mb-12 space-y-3.5">
+          <h2 className="font-serif text-[clamp(1.95rem,3.2vw,2.85rem)] font-bold tracking-[-0.02em] text-[#111111]">
             Design Retainers
           </h2>
-          <p className="text-[15px] md:text-[16px] leading-[1.65] text-[#4B4B52]">
+          <p className="text-[15.5px] md:text-[16.5px] leading-[1.68] text-[#4B4B52]">
             Ongoing creative support, tailored to the kind of work your brand needs.
           </p>
         </Reveal>
@@ -306,13 +481,13 @@ export const ServicesPage: React.FC<{
         </div>
 
         <Reveal className="mt-14 text-center space-y-5">
-          <p className="font-serif text-[17px] md:text-[19px] text-[#111111]">
+          <p className="font-serif text-[18px] md:text-[20px] text-[#111111]">
             Good design is an ongoing conversation. Let’s keep yours going.
           </p>
           <button
             type="button"
             onClick={() => onOpenInquiry('Monthly Design Retainer')}
-            className="inline-flex items-center gap-2 px-8 py-3 text-[13px] font-semibold text-white bg-[#d81159] hover:bg-[#b80d4b] rounded-full transition-all hover:shadow-lg hover:shadow-[#d81159]/25 active:scale-[0.98] whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-8 py-3 text-[13.5px] font-semibold text-white bg-[#d81159] hover:bg-[#b80d4b] rounded-full transition-all hover:shadow-lg hover:shadow-[#d81159]/25 active:scale-[0.98] whitespace-nowrap"
           >
             Discuss a Retainer
             <ArrowRight className="w-4 h-4" />
@@ -327,6 +502,8 @@ export const ServicesPage: React.FC<{
         subtitle="Let’s create something meaningful together."
         buttonLabel="Start a Project"
         onAction={() => onOpenInquiry()}
+        backdropImage="/assets/aistudio/image_9fab1da3.png"
+        backdropClassName="absolute top-1/2 left-[66%] -translate-x-1/2 -translate-y-1/2 w-[100cqh] h-[136cqw] max-w-none -rotate-90 object-cover object-center"
       />
     </div>
   );

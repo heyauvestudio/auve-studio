@@ -28,15 +28,15 @@ export const PortfolioPage: React.FC<{
   return (
     <div className="w-full">
       {/* Hero Split matching wireframe 1 */}
-      <section className="max-w-[1200px] mx-auto px-5 md:px-10 pt-10 md:pt-14 pb-12 md:pb-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <section className="w-full px-5 sm:px-8 md:px-12 lg:px-16 xl:px-20 pt-10 md:pt-16 pb-12 md:pb-18">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-5 text-center lg:text-left"
           >
-            <h1 className="font-serif text-[clamp(2.15rem,3.9vw,3.15rem)] font-bold leading-[1.18] tracking-[-0.02em] text-[#111111] text-balance">
+            <h1 className="font-serif text-[clamp(2.4rem,4.6vw,3.9rem)] font-bold leading-[1.12] tracking-[-0.025em] text-[#111111] text-balance">
               Not just projects.
               <br />
               Carefully crafted
@@ -46,7 +46,7 @@ export const PortfolioPage: React.FC<{
           </motion.div>
 
           {/* Animated layered collage echoing wireframe 1 right side */}
-          <div className="lg:col-span-7 relative h-[320px] sm:h-[370px] flex items-center justify-center">
+          <div className="lg:col-span-7 relative h-[340px] sm:h-[400px] lg:h-[440px] flex items-center justify-center">
             <motion.div
               animate={{ y: [0, -8, 0] }}
               transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
@@ -98,7 +98,7 @@ export const PortfolioPage: React.FC<{
       <MarqueeTicker />
 
       {/* 3 Large Stacked Featured Case Studies */}
-      <section className="max-w-[1060px] mx-auto px-5 md:px-10 py-14 md:py-20 space-y-12">
+      <section className="w-full px-5 sm:px-8 md:px-12 lg:px-16 xl:px-20 py-14 md:py-20 space-y-12">
         {featuredStack.map((project, idx) => (
           <Reveal key={project.id} delay={idx * 0.06}>
             <article
@@ -108,20 +108,20 @@ export const PortfolioPage: React.FC<{
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') onSelectProject(project.id);
               }}
-              className="group relative rounded-2xl overflow-hidden bg-[#ECECEE] border border-black/[0.06] cursor-pointer transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl"
+              className="group relative rounded-[24px] overflow-hidden bg-[#ECECEE] border border-black/[0.06] cursor-pointer transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl"
             >
-              <span className="absolute top-4 right-4 z-20 px-4 py-1.5 rounded-md bg-[#d81159] text-white text-[12px] font-semibold shadow-sm">
+              <span className="absolute top-5 right-5 z-20 px-4 py-1.5 rounded-full bg-[#d81159] text-white text-[12px] font-semibold shadow-sm">
                 {project.status}
               </span>
-              <div className="h-[290px] sm:h-[390px] w-full overflow-hidden">
+              <div className="h-[300px] sm:h-[420px] lg:h-[500px] w-full overflow-hidden">
                 <ProjectVisual theme={project.visualTheme} />
               </div>
-              <div className="bg-[#141416] text-white px-6 sm:px-8 py-6 flex flex-col sm:flex-row items-center sm:items-center justify-between gap-4 text-center sm:text-left">
+              <div className="bg-[#141416] text-white px-6 sm:px-9 py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
                 <div>
-                  <h2 className="text-[17px] font-semibold text-white mb-1">{project.title}</h2>
-                  <p className="text-[14px] text-white/80 max-w-xl">{project.cardCaption}</p>
+                  <h2 className="font-serif text-[21px] sm:text-[23px] font-bold text-white mb-1">{project.title}</h2>
+                  <p className="text-[15px] text-white/80 max-w-2xl">{project.cardCaption}</p>
                 </div>
-                <span className="inline-flex items-center gap-2 text-[14px] font-semibold text-white group-hover:text-[#d81159] transition-colors whitespace-nowrap shrink-0">
+                <span className="inline-flex items-center gap-2 text-[14px] font-semibold text-white group-hover:text-[#ff6699] transition-colors whitespace-nowrap shrink-0">
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                   View Case Study
                 </span>
@@ -131,15 +131,15 @@ export const PortfolioPage: React.FC<{
         ))}
 
         {/* Editorial Italic Pull Quote */}
-        <Reveal className="py-12 md:py-16 text-center max-w-[680px] mx-auto">
-          <blockquote className="font-serif italic text-[clamp(1.65rem,3vw,2.25rem)] leading-[1.35] text-[#111111] text-balance">
+        <Reveal className="py-12 md:py-16 text-center max-w-[780px] mx-auto">
+          <blockquote className="font-serif italic text-[clamp(1.75rem,3vw,2.45rem)] leading-[1.35] text-[#111111] text-balance">
             “Every brand you see here started as a blank canvas. The difference is in how deeply it
             was understood.”
           </blockquote>
         </Reveal>
 
         {/* 3-Column Case Study Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-8">
           {secondaryGrid.map((project, idx) => (
             <Reveal key={project.id} delay={idx * 0.08}>
               <article
@@ -149,19 +149,19 @@ export const PortfolioPage: React.FC<{
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') onSelectProject(project.id);
                 }}
-                className="group rounded-2xl overflow-hidden bg-[#ECECEE] border border-black/[0.06] cursor-pointer transition-transform duration-300 hover:-translate-y-1 hover:shadow-lg"
+                className="group rounded-[24px] overflow-hidden bg-[#ECECEE] border border-black/[0.06] cursor-pointer transition-transform duration-300 hover:-translate-y-1 hover:shadow-lg"
               >
-                <div className="h-[250px] sm:h-[270px] w-full overflow-hidden">
+                <div className="h-[260px] sm:h-[300px] w-full overflow-hidden">
                   <ProjectVisual theme={project.visualTheme} variant="compact" />
                 </div>
-                <div className="bg-[#141416] text-white p-6 space-y-4 text-center md:text-left">
+                <div className="bg-[#141416] text-white p-7 space-y-4 text-center md:text-left">
                   <div>
-                    <h3 className="text-[16px] font-semibold mb-1">{project.title}</h3>
-                    <p className="text-[14px] text-white/80 leading-[1.5]">
+                    <h3 className="font-serif text-[20px] font-bold mb-1.5">{project.title}</h3>
+                    <p className="text-[14.5px] text-white/80 leading-[1.58]">
                       {project.cardCaption}
                     </p>
                   </div>
-                  <span className="inline-flex items-center gap-2 text-[14px] font-semibold text-white group-hover:text-[#d81159] transition-colors">
+                  <span className="inline-flex items-center gap-2 text-[13.5px] font-semibold text-white group-hover:text-[#ff6699] transition-colors">
                     <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                     View Case Study
                   </span>

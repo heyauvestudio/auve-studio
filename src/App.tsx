@@ -64,6 +64,7 @@ export default function App() {
   const [historyStack, setHistoryStack] = useState<HistoryEntry[]>([]);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [loaderLabel, setLoaderLabel] = useState('AUVÉ Studio');
+  const [showStickyHeader, setShowStickyHeader] = useState(false);
   const swapTimerRef = useRef<number | null>(null);
   const doneTimerRef = useRef<number | null>(null);
   const currentRef = useRef<HistoryEntry>({
@@ -73,6 +74,19 @@ export default function App() {
     label: PAGE_LABELS.home,
   });
   const historyRef = useRef<HistoryEntry[]>([]);
+
+  useEffect(() => {
+    if (page !== 'home') {
+      setShowStickyHeader(true);
+      return;
+    }
+    const handleScroll = () => {
+      setShowStickyHeader(window.scrollY > 480);
+    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [page]);
 
   const clearTimers = useCallback(() => {
     if (swapTimerRef.current) window.clearTimeout(swapTimerRef.current);
@@ -292,11 +306,29 @@ export default function App() {
       <div className="min-h-screen flex flex-col bg-white text-[#111111]">
         <ScrollProgressBar />
 
-        <Header
-          currentPage={page}
-          onNavigate={handleNavigate}
-          onOpenInquiry={handleOpenInquiry}
-        />
+        {page === 'home' ? (
+          <motion.div
+            initial={false}
+            animate={{
+              y: showStickyHeader ? 0 : '-100%',
+              opacity: showStickyHeader ? 1 : 0,
+            }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className={`fixed top-0 inset-x-0 z-40 ${showStickyHeader ? 'pointer-events-auto' : 'pointer-events-none'}`}
+          >
+            <Header
+              currentPage={page}
+              onNavigate={handleNavigate}
+              onOpenInquiry={handleOpenInquiry}
+            />
+          </motion.div>
+        ) : (
+          <Header
+            currentPage={page}
+            onNavigate={handleNavigate}
+            onOpenInquiry={handleOpenInquiry}
+          />
+        )}
 
         <main className="flex-1 w-full">
           <AnimatePresence mode="wait">

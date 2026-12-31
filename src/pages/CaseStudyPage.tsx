@@ -26,20 +26,20 @@ export const CaseStudyPage: React.FC<{
 
   return (
     <div className="w-full">
-      {/* Hero Banner with Overlapping Dark Metadata Strip (echoing wireframe 2) */}
-      <section className="max-w-[1160px] mx-auto px-5 md:px-10 pt-8 pb-6">
+      {/* Hero Banner with Overlapping Dark Metadata Strip */}
+      <section className="w-full px-5 sm:px-8 md:px-12 lg:px-16 xl:px-20 pt-8 pb-6">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           className="relative"
         >
-          <div className="w-full min-h-[380px] md:min-h-[460px] rounded-2xl overflow-hidden bg-[#ECECEE] border border-black/[0.05] relative flex flex-col items-center justify-center text-center px-6 py-20">
+          <div className="w-full min-h-[400px] md:min-h-[480px] rounded-[28px] overflow-hidden bg-[#ECECEE] border border-black/[0.05] relative flex flex-col items-center justify-center text-center px-6 py-20">
             <div className="absolute inset-0 opacity-20 pointer-events-none">
               <ProjectVisual theme={project.visualTheme} variant="hero" />
             </div>
             <div className="relative z-10">
-              <h1 className="text-[clamp(2.2rem,4.4vw,3.4rem)] font-bold tracking-[-0.03em] text-[#111111]">
+              <h1 className="font-serif text-[clamp(2.4rem,4.6vw,3.9rem)] font-bold tracking-[-0.025em] leading-[1.09] text-[#111111]">
                 {project.title}
               </h1>
               <p className="mt-3 text-[17px] md:text-[21px] text-[#2D2D32] max-w-2xl mx-auto">
@@ -49,7 +49,7 @@ export const CaseStudyPage: React.FC<{
           </div>
 
           {/* Dark floating info strip */}
-          <div className="relative z-20 -mt-10 mx-auto max-w-[1040px] bg-[#3E3E42] text-white rounded-xl px-6 py-5 shadow-lg grid grid-cols-1 sm:grid-cols-3 gap-4 text-center text-[14px] md:text-[15px] font-medium">
+          <div className="relative z-20 -mt-10 mx-auto max-w-[1200px] bg-[#2C2C30] text-white rounded-2xl px-6 py-5 shadow-lg grid grid-cols-1 sm:grid-cols-3 gap-4 text-center text-[14.5px] md:text-[15.5px] font-medium">
             <div>Industry — {project.industry}</div>
             <div>Scope — {project.scope}</div>
             <div>Timeline — {project.timeline}</div>
@@ -67,27 +67,27 @@ export const CaseStudyPage: React.FC<{
       </section>
 
       {/* The Challenge & The Approach */}
-      <section className="max-w-[1040px] mx-auto px-5 md:px-10 pb-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <section className="w-full px-5 sm:px-8 md:px-12 lg:px-16 xl:px-20 pb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           <Reveal>
-            <div className="h-full bg-[#18181A] text-white rounded-xl p-8 md:p-10 text-center space-y-4">
-              <h2 className="text-[22px] font-semibold">The Challenge</h2>
-              <p className="text-[15px] leading-[1.68] text-white/85">{project.challenge}</p>
+            <div className="h-full bg-[#18181A] text-white rounded-2xl p-8 md:p-11 text-center space-y-4">
+              <h2 className="font-serif text-[23px] sm:text-[25px] font-bold">The Challenge</h2>
+              <p className="text-[15.5px] leading-[1.7] text-white/85">{project.challenge}</p>
             </div>
           </Reveal>
           <Reveal delay={0.08}>
-            <div className="h-full bg-[#18181A] text-white rounded-xl p-8 md:p-10 text-center space-y-4">
-              <h2 className="text-[22px] font-semibold">The Approach</h2>
-              <p className="text-[15px] leading-[1.68] text-white/85">{project.approach}</p>
+            <div className="h-full bg-[#18181A] text-white rounded-2xl p-8 md:p-11 text-center space-y-4">
+              <h2 className="font-serif text-[23px] sm:text-[25px] font-bold">The Approach</h2>
+              <p className="text-[15.5px] leading-[1.7] text-white/85">{project.approach}</p>
             </div>
           </Reveal>
         </div>
       </section>
 
       {/* Visual Identity */}
-      <section className="max-w-[1080px] mx-auto px-5 md:px-10 py-10">
+      <section className="w-full px-5 sm:px-8 md:px-12 lg:px-16 xl:px-20 py-10">
         <Reveal>
-          <h2 className="text-[clamp(1.85rem,3vw,2.35rem)] font-bold text-center text-[#111111] mb-8">
+          <h2 className="font-serif text-[clamp(1.95rem,3.2vw,2.85rem)] font-bold text-center text-[#111111] mb-8">
             Visual Identity
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 rounded-xl overflow-hidden border border-black/[0.06]">
@@ -161,9 +161,9 @@ export const CaseStudyPage: React.FC<{
       </section>
 
       {/* Applications Grid */}
-      <section className="max-w-[1080px] mx-auto px-5 md:px-10 py-14">
+      <section className="w-full px-5 sm:px-8 md:px-12 lg:px-16 xl:px-20 py-14">
         <Reveal>
-          <h2 className="text-[clamp(1.85rem,3vw,2.35rem)] font-bold text-center text-[#111111] mb-10">
+          <h2 className="font-serif text-[clamp(1.95rem,3.2vw,2.85rem)] font-bold text-center text-[#111111] mb-10">
             Applications
           </h2>
 

@@ -190,12 +190,12 @@ export const BlogsPage: React.FC<{
   return (
     <div className="w-full">
       {/* Centered Hero */}
-      <section className="max-w-[900px] mx-auto px-5 md:px-10 pt-14 md:pt-20 pb-10 text-center">
+      <section className="w-full px-5 sm:px-8 md:px-12 lg:px-16 xl:px-20 pt-14 md:pt-20 pb-12 text-center">
         <motion.p
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#d81159] mb-3"
+          className="text-[11.5px] sm:text-[12px] font-semibold uppercase tracking-[0.22em] text-[#d81159] mb-3"
         >
           Insights &amp; Essays
         </motion.p>
@@ -203,7 +203,7 @@ export const BlogsPage: React.FC<{
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55 }}
-          className="font-serif text-[clamp(2rem,3.8vw,2.9rem)] font-bold tracking-[-0.025em] leading-[1.15] text-[#111111] text-balance"
+          className="font-serif text-[clamp(2.35rem,4.4vw,3.65rem)] font-bold tracking-[-0.025em] leading-[1.12] text-[#111111] max-w-4xl mx-auto text-balance"
         >
           Insights on Branding, Design &amp; Creative Thinking
         </motion.h1>
@@ -211,7 +211,7 @@ export const BlogsPage: React.FC<{
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.08 }}
-          className="mt-4 text-[16px] md:text-[18.5px] leading-[1.6] text-[#3B3B42] max-w-[560px] mx-auto"
+          className="mt-4 text-[16px] md:text-[18.5px] leading-[1.65] text-[#3B3B42] max-w-[640px] mx-auto"
         >
           Articles I’ve written on Medium about branding, design strategy, and the creative process.
         </motion.p>
@@ -221,7 +221,7 @@ export const BlogsPage: React.FC<{
             onClick={() => {
               document.getElementById('articles-grid')?.scrollIntoView({ behavior: 'smooth' });
             }}
-            className="px-8 py-2.5 text-[13px] font-semibold text-white bg-[#d81159] hover:bg-[#b80d4b] rounded-full transition-colors"
+            className="px-8 py-3 text-[13.5px] font-semibold text-white bg-[#d81159] hover:bg-[#b80d4b] rounded-full transition-colors"
           >
             Read Here
           </button>
@@ -331,7 +331,7 @@ export const BlogsPage: React.FC<{
       {/* Insights Card Grid styled after shared reference */}
       <section
         id="articles-grid"
-        className="max-w-[1200px] mx-auto px-5 md:px-10 pb-14"
+        className="w-full px-5 sm:px-8 md:px-12 lg:px-16 xl:px-20 pb-14"
       >
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8">
           {showingMedium
